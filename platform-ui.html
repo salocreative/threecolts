@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform UI — Threecolts Brand Guidelines</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* ── TOKENS ── */
+:root {
+  --black:       #000000;
+  --surface:     #0f0f0f;
+  --surface-2:   #161616;
+  --surface-3:   #1e1e1e;
+  --border:      rgba(255,255,255,0.07);
+  --border-em:   rgba(255,255,255,0.13);
+  --white:       #ffffff;
+  --body:        rgba(255,255,255,0.60);
+  --muted:       rgba(255,255,255,0.30);
+  --teal:        #2CCAC0;
+  --teal-dim:    rgba(44,202,192,0.10);
+  --teal-glow:   rgba(44,202,192,0.15);
+  --purple:      #C052FF;
+  --purple-dim:  rgba(192,82,255,0.08);
+  --blue:        #57A9F7;
+  --ui-text:     #434343;
+  --placeholder: #BFBFBF;
+  --gradient:    linear-gradient(90deg, #2CCAC0 0%, #0CC2D2 27%, #57A9F7 53%, #C052FF 93%);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* ── BASE ── */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Noise texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 58px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.80);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.site-nav::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--gradient);
+  opacity: 0.6;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo svg {
+  height: 22px;
+  width: auto;
+}
+
+.nav-logo-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  padding-left: 10px;
+  border-left: 0.5px solid var(--border-em);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+  padding: 5px 11px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.nav-links a:hover {
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.05);
+}
+
+.nav-links a.active {
+  color: var(--teal);
+  background: var(--teal-dim);
+}
+
+.nav-download {
+  background: var(--teal) !important;
+  color: #000 !important;
+  font-weight: 600 !important;
+  padding: 5px 14px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 16px rgba(44,202,192,0.25) !important;
+  transition: box-shadow 0.2s, background 0.2s !important;
+}
+
+.nav-download:hover {
+  background: #38d9cf !important;
+  box-shadow: 0 0 24px rgba(44,202,192,0.40) !important;
+}
+
+/* ── LAYOUT ── */
+.page-wrap {
+  padding-top: 58px;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ── HERO ── */
+.page-hero {
+  padding: 80px 0 64px;
+  border-bottom: 0.5px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; left: -200px;
+  width: 600px; height: 500px;
+  background: radial-gradient(ellipse, rgba(44,202,192,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -100px;
+  width: 500px; height: 400px;
+  background: radial-gradient(ellipse, rgba(192,82,255,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.page-hero h1 {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+
+.page-hero p {
+  font-size: 16px;
+  color: var(--body);
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+/* ── EYEBROW ── */
+.eyebrow,
+.section-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow { margin-bottom: 16px; }
+
+.eyebrow::before,
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  background: var(--teal);
+  opacity: 0.5;
+}
+
+/* ── GRADIENT TEXT ── */
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── SECTIONS ── */
+.section {
+  padding: 64px 0;
+  border-bottom: 0.5px solid var(--border);
+  position: relative;
+}
+
+.section:last-of-type { border-bottom: none; }
+
+.section h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+
+.section p {
+  color: var(--body);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.section p:last-child { margin-bottom: 0; }
+
+/* ── TWO-COL ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: all 0.18s;
+  cursor: pointer;
+  border: none;
+  letter-spacing: 0.01em;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: #000;
+  box-shadow: 0 0 20px rgba(44,202,192,0.2);
+}
+
+.btn-primary:hover {
+  background: #38d9cf;
+  box-shadow: 0 0 28px rgba(44,202,192,0.35);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.80);
+  border: 0.5px solid var(--border-em);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.22);
+  color: var(--white);
+}
+
+/* ── BADGES ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.badge-teal    { background: var(--teal); color: #000; }
+.badge-outline { border: 0.5px solid var(--ui-text); color: var(--teal); }
+.badge-muted   { background: rgba(255,255,255,0.05); color: var(--muted); }
+
+/* ── RULE LISTS ── */
+.rule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.rule-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  color: var(--body);
+  line-height: 1.55;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.02);
+  border: 0.5px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.rule-list li:hover { border-color: var(--border); }
+
+.rule-do::before  { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.rule-dont::before { content: '✕'; color: #f97171;    font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+/* ── TABLES ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 13px;
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface);
+  border-bottom: 0.5px solid var(--border-em);
+}
+
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--border);
+  color: var(--body);
+  vertical-align: middle;
+}
+
+.data-table td:first-child { color: var(--white); font-weight: 600; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ── CODE ── */
+.code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11.5px;
+  background: rgba(44,202,192,0.07);
+  border: 0.5px solid rgba(44,202,192,0.18);
+  border-radius: 4px;
+  padding: 1px 7px;
+  color: var(--teal);
+}
+
+/* ── DIVIDER ── */
+hr.divider {
+  border: none;
+  border-top: 0.5px solid var(--border);
+  margin: 40px 0;
+}
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 0.5px solid var(--border);
+  padding: 28px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 40px; right: 40px;
+  height: 0.5px;
+  background: var(--gradient);
+  opacity: 0.2;
+}
+
+.site-footer span,
+.footer-left,
+.footer-right { font-size: 11.5px; color: var(--muted); }
+
+.site-footer a { color: var(--teal); text-decoration: none; transition: opacity 0.15s; }
+.site-footer a:hover { opacity: 0.75; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ── SELECTION ── */
+::selection { background: rgba(44,202,192,0.25); color: var(--white); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .site-nav   { padding: 0 20px; }
+  .container  { padding: 0 20px; }
+  .nav-links  { display: none; }
+  .two-col    { grid-template-columns: 1fr; }
+  .page-hero h1 { font-size: 36px; }
+}
+
+</style>
+<style>
+  .context-banner {
+    background: rgba(251,192,36,0.08);
+    border: 0.5px solid rgba(251,192,36,0.25);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: rgba(251,192,36,0.9);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .context-banner-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+  /* DISTINCTION TABLE */
+  .distinction-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-size: 13px;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .distinction-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .distinction-table th:first-child { width: 22%; }
+
+  .distinction-table td {
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .distinction-table td:first-child {
+    font-weight: 600;
+    color: var(--white);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .distinction-table tr:last-child td { border-bottom: none; }
+
+  .td-marketing { color: var(--body); }
+  .td-platform { color: var(--teal); }
+
+  /* TOKEN TABLE */
+  .token-block {
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 24px;
+  }
+
+  .token-block-header {
+    padding: 12px 20px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .token-block-header span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .token-block pre {
+    padding: 20px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--body);
+    overflow-x: auto;
+    margin: 0;
+  }
+
+  .token-comment { color: rgba(255,255,255,0.25); }
+  .token-var { color: var(--teal); }
+  .token-val { color: #C052FF; }
+
+  /* ICON DEMO */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 24px;
+  }
+
+  .icon-item {
+    background: var(--surface);
+    padding: 20px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-glyph {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .icon-name {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* COMPONENT DEMOS */
+  .component-demo {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 24px;
+  }
+
+  .component-demo-header {
+    padding: 12px 20px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .component-demo-inner {
+    padding: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  /* BUTTON DEMOS */
+  .demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: default;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .demo-btn-default { background: #2CCAC0; color: #000; border: none; }
+  .demo-btn-secondary { background: #1A1A1A; color: #fff; border: 0.5px solid #434343; }
+  .demo-btn-ghost { background: transparent; color: rgba(255,255,255,0.7); border: 0.5px solid transparent; }
+  .demo-btn-ghost:hover { background: rgba(255,255,255,0.05); }
+  .demo-btn-destructive { background: #F97171; color: #fff; border: none; }
+
+  /* BADGE DEMOS */
+  .demo-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .demo-badge-primary { background: #2CCAC0; color: #000; }
+  .demo-badge-outline { border: 0.5px solid #434343; color: #2CCAC0; background: transparent; }
+  .demo-badge-secondary { background: #1A1A1A; color: rgba(255,255,255,0.5); }
+
+  /* CARD DEMO */
+  .demo-card {
+    background: #111;
+    border: 0.5px solid #434343;
+    border-radius: 8px;
+    padding: 20px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .demo-card-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .demo-card-desc { font-size: 12px; color: #BFBFBF; line-height: 1.5; }
+
+  /* SIZE TABLE */
+  .size-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 20px;
+  }
+
+  .size-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .size-table td {
+    padding: 10px 12px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--body);
+    vertical-align: middle;
+  }
+
+  .size-table td:first-child { color: var(--white); font-weight: 600; }
+  .size-table tr:last-child td { border-bottom: none; }
+
+  .icon-size-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    color: var(--teal);
+  }
+
+  /* MIGRATION STATUS */
+  .migration-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .migration-item {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .migration-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 10px;
+    width: fit-content;
+  }
+
+  .status-migrated { background: rgba(44,202,192,0.12); color: var(--teal); }
+  .status-progress { background: rgba(251,192,36,0.12); color: #fbc024; }
+  .status-pending { background: rgba(255,255,255,0.06); color: var(--muted); }
+
+  .migration-item h4 { font-size: 13px; font-weight: 600; color: var(--white); }
+
+  @media (max-width: 768px) {
+    .migration-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo">
+    <a href="index.html" class="nav-logo">
+    <svg width="192" height="60" viewBox="0 0 192 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_1164)">
+<path d="M27.924 15.9618C27.924 6.48875 18.9008 2.41264 10.2845 4.75024C9.95194 4.84045 9.937 5.29074 10.2584 5.41491L12.1772 6.15627C12.5184 6.28812 12.4859 6.82187 12.1434 6.95044C6.38051 9.11358 4.25658 17.5016 4.25658 23.0282C4.25658 24.0888 4.78517 24.86 5.81606 24.86C7.27218 24.86 7.75489 23.7269 8.31642 22.4088C8.67467 21.5679 9.065 20.6517 9.76064 19.9064C10.396 19.2256 11.3232 18.702 12.2869 18.1579C13.2711 17.6021 14.2933 17.025 15.0812 16.237C15.5916 15.7266 15.8511 14.6663 15.9781 13.8842C16.0554 13.4078 16.544 13.1096 16.8866 13.4496C17.6003 14.158 18.1085 15.4219 18.1085 16.7874C18.1085 19.0646 16.6245 19.8933 15.1039 20.7424C14.1742 21.2615 13.2309 21.7883 12.6044 22.6584C12.2789 23.1105 11.9928 23.6667 11.6893 24.257C10.647 26.2839 9.39787 28.7129 5.6326 28.7129C2.23843 28.7129 0.403739 26.3634 0.403739 23.3923C0.403739 17.7146 1.87586 12.0483 5.35981 7.27046C5.59275 6.95102 5.23032 6.49461 4.87398 6.66583L1.89487 8.09721C1.27266 8.39617 0.711029 7.79677 1.11118 7.23428C2.97248 4.61786 7.37511 0 15.2647 0C25.3555 0 33.2446 6.32967 33.2446 15.7783C33.2446 21.7735 30.3 25.6396 28.5494 27.4083C27.9884 27.9751 28.0354 29.0184 28.6544 29.5211C30.8016 31.265 34.7124 35.2999 34.7124 41.5557C34.7124 51.1878 27.2819 59.0769 16.549 59.0769C5.82619 59.0769 1.65233 52.3087 0.0350595 46.6835C-0.264176 45.6427 1.43342 45.209 2.0379 46.1076C4.41099 49.6351 8.48706 53.2059 15.2647 53.2059C22.0635 53.2059 27.8323 48.8944 27.8323 41.2805C27.8323 36.0271 23.2831 31.7133 20.8647 29.7912C20.215 29.2749 20.2433 28.1936 20.912 27.7023C23.3645 25.9004 27.924 21.7695 27.924 15.9618Z" fill="url(#paint0_linear_1_1164)"/>
+<path d="M13.4602 11.5918C13.4602 12.365 12.8334 12.9919 12.0601 12.9919C11.2869 12.9919 10.6601 12.365 10.6601 11.5918C10.6601 10.8186 11.2869 10.1918 12.0601 10.1918C12.8334 10.1918 13.4602 10.8186 13.4602 11.5918Z" fill="url(#paint1_linear_1_1164)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M97.1839 24.2936C98.1767 24.2937 99.1141 24.4552 99.9952 24.7768C100.883 25.0915 101.667 25.5814 102.345 26.2456C103.03 26.9098 103.569 27.7563 103.96 28.784C104.352 29.8049 104.547 31.0219 104.547 32.4343V33.5977H93.3257C93.3368 34.4947 93.5066 35.2674 93.8377 35.9162C94.1803 36.5804 94.6589 37.0909 95.274 37.4475C95.8893 37.7971 96.61 37.9727 97.4351 37.9727C97.9874 37.9727 98.4876 37.8957 98.9351 37.742C99.3826 37.5811 99.7711 37.3465 100.1 37.0388C100.428 36.7312 100.677 36.3503 100.845 35.8958L104.389 36.2936C104.166 37.2307 103.74 38.0499 103.111 38.7492C102.488 39.4414 101.691 39.98 100.719 40.3646C99.7468 40.7421 98.6349 40.9306 97.3834 40.9307C95.768 40.9307 94.3719 40.5948 93.1971 39.9235C92.0294 39.2452 91.1305 38.2873 90.5012 37.0497C89.8718 35.8049 89.5577 34.3395 89.5577 32.6542C89.5577 30.9969 89.8718 29.5418 90.5012 28.29C91.1375 27.0315 92.0261 26.053 93.1658 25.3537C94.3057 24.6474 95.6454 24.2936 97.1839 24.2936ZM97.2355 27.2516C96.4596 27.2516 95.7783 27.4414 95.1911 27.8189C94.6037 28.1895 94.1447 28.6792 93.8161 29.2876C93.5292 29.8241 93.3682 30.4078 93.3317 31.0388H100.907C100.9 30.3116 100.743 29.6642 100.435 29.0977C100.127 28.5247 99.6975 28.0741 99.1454 27.7456C98.5999 27.4169 97.9628 27.2516 97.2355 27.2516Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M115.062 24.3021C115.919 24.3372 116.734 24.4953 117.505 24.7768C118.393 25.0915 119.176 25.5814 119.855 26.2456C120.54 26.9098 121.078 27.7563 121.47 28.784C121.861 29.8049 122.056 31.0219 122.056 32.4343V33.5977H110.835C110.846 34.4947 111.016 35.2674 111.347 35.9162C111.69 36.5804 112.168 37.0909 112.784 37.4475C113.399 37.7971 114.12 37.9727 114.945 37.9727C115.497 37.9727 115.997 37.8957 116.445 37.742C116.892 37.5811 117.281 37.3465 117.609 37.0388C117.938 36.7312 118.187 36.3503 118.355 35.8958L121.899 36.2936C121.675 37.2307 121.25 38.0499 120.62 38.7492C119.998 39.4414 119.2 39.98 118.228 40.3646C117.256 40.7421 116.145 40.9306 114.893 40.9307C113.278 40.9307 111.882 40.5948 110.707 39.9235C109.539 39.2452 108.64 38.2873 108.011 37.0497C107.381 35.8049 107.067 34.3395 107.067 32.6542C107.067 30.9969 107.381 29.5418 108.011 28.29C108.647 27.0315 109.536 26.053 110.675 25.3537C111.815 24.6474 113.155 24.2936 114.693 24.2936L115.062 24.3021ZM114.745 27.2516C113.969 27.2516 113.288 27.4414 112.701 27.8189C112.113 28.1895 111.654 28.6792 111.326 29.2876C111.039 29.8241 110.878 30.4078 110.841 31.0388H118.417C118.41 30.3116 118.252 29.6642 117.945 29.0977C117.637 28.5247 117.207 28.0741 116.655 27.7456C116.11 27.4169 115.472 27.2516 114.745 27.2516Z" fill="white"/>
+<path d="M132.76 24.3057C133.871 24.3584 134.868 24.5962 135.749 25.0184C136.762 25.4939 137.571 26.1685 138.172 27.0424C138.773 27.9095 139.116 28.9238 139.199 30.0845H135.57C135.423 29.3083 135.073 28.6609 134.52 28.1434C134.043 27.6847 133.424 27.4267 132.663 27.3694L132.328 27.3573C131.552 27.3574 130.871 27.5667 130.284 27.986C129.696 28.3985 129.237 28.9934 128.909 29.7696C128.587 30.5457 128.427 31.4757 128.427 32.5593C128.427 33.6572 128.587 34.602 128.909 35.3922C129.23 36.1754 129.682 36.7805 130.262 37.2071C130.849 37.6266 131.538 37.8356 132.328 37.8357C132.887 37.8357 133.388 37.7305 133.828 37.5208C134.276 37.3041 134.65 36.9935 134.951 36.5881C135.251 36.1825 135.458 35.689 135.57 35.1085H139.199C139.109 36.2483 138.773 37.2588 138.192 38.1398C137.612 39.0138 136.822 39.6998 135.822 40.1963C134.822 40.6858 133.646 40.9307 132.297 40.9307C130.689 40.9306 129.308 40.5768 128.154 39.8706C127.007 39.1643 126.122 38.1886 125.5 36.9439C124.885 35.6923 124.577 34.2521 124.577 32.623C124.577 30.9866 124.891 29.5418 125.52 28.29C126.15 27.0315 127.038 26.053 128.185 25.3537C129.339 24.6474 130.703 24.2936 132.276 24.2936L132.76 24.3057Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M149.345 24.2936C150.918 24.2936 152.282 24.6398 153.436 25.3321C154.59 26.0244 155.481 26.9974 156.111 28.2492C156.747 29.5009 157.066 30.9588 157.066 32.623C157.066 34.2871 156.747 35.7413 156.111 36.986C155.481 38.2307 154.59 39.1999 153.436 39.8922C152.282 40.5845 150.918 40.9307 149.345 40.9307C147.772 40.9306 146.408 40.5843 145.255 39.8922C144.101 39.1999 143.205 38.2307 142.568 36.986C141.939 35.7414 141.625 34.287 141.625 32.623C141.625 30.9589 141.939 29.5008 142.568 28.2492C143.205 26.9974 144.101 26.0244 145.255 25.3321C146.408 24.6401 147.772 24.2937 149.345 24.2936ZM149.367 27.3045C148.492 27.3045 147.764 27.5429 147.184 28.0184C146.611 28.4939 146.181 29.1339 145.894 29.9379C145.615 30.735 145.475 31.6263 145.475 32.6122C145.475 33.5912 145.614 34.4796 145.894 35.2768C146.181 36.0737 146.611 36.71 147.184 37.1855C147.764 37.654 148.492 37.8886 149.367 37.8886C150.22 37.8885 150.933 37.6539 151.506 37.1855C152.079 36.71 152.506 36.0739 152.786 35.2768C153.073 34.4796 153.216 33.5912 153.216 32.6122C153.216 31.6264 153.073 30.7349 152.786 29.9379C152.506 29.1338 152.079 28.4939 151.506 28.0184C150.933 27.5429 150.22 27.3045 149.367 27.3045Z" fill="white"/>
+<path d="M185.232 24.2936C187.12 24.2936 188.607 24.6962 189.691 25.5004C190.782 26.3045 191.456 27.392 191.715 28.7624L188.254 29.1398C188.156 28.7903 187.984 28.4618 187.739 28.1542C187.501 27.8466 187.18 27.5978 186.774 27.409C186.47 27.2675 186.114 27.1788 185.708 27.1434L185.285 27.1266C184.495 27.1266 183.83 27.2973 183.292 27.6398C182.761 27.9825 182.498 28.4273 182.505 28.9727C182.498 29.4411 182.67 29.8221 183.019 30.1158C183.376 30.4094 183.963 30.6505 184.781 30.8393L187.53 31.4271C189.054 31.7557 190.187 32.2765 190.928 32.9896C191.676 33.7027 192.054 34.6364 192.061 35.79C192.054 36.804 191.757 37.7001 191.169 38.4763C190.589 39.2454 189.781 39.8469 188.746 40.2804C187.712 40.7139 186.523 40.9306 185.18 40.9307C183.208 40.9307 181.621 40.5177 180.418 39.6927C179.215 38.8605 178.499 37.7028 178.268 36.2203L181.97 35.8646L182.042 36.129C182.23 36.726 182.563 37.187 183.04 37.5112C183.585 37.8818 184.295 38.0665 185.169 38.0665C186.072 38.0665 186.796 37.8818 187.341 37.5112C187.894 37.1406 188.169 36.6816 188.169 36.1362C188.169 35.6749 187.991 35.2937 187.635 34.9932C187.285 34.6926 186.74 34.4617 185.999 34.3009L183.25 33.7239C181.705 33.4023 180.561 32.86 179.82 32.0977C179.079 31.3286 178.712 30.3565 178.719 29.1819C178.712 28.189 178.981 27.3285 179.526 26.6013C180.079 25.8673 180.845 25.3015 181.823 24.903C182.809 24.4975 183.945 24.2937 185.232 24.2936Z" fill="white"/>
+<path d="M172.857 20.6434V24.504H176.036V27.4415H172.857V35.7696C172.857 36.2797 172.934 36.6712 173.088 36.9439C173.249 37.2096 173.459 37.3916 173.718 37.4896C173.976 37.5875 174.263 37.6362 174.578 37.6362C174.816 37.6362 175.033 37.6195 175.228 37.5845C175.431 37.5496 175.585 37.5175 175.69 37.4896L176.329 40.4583C176.127 40.5282 175.837 40.6052 175.459 40.6891C175.088 40.773 174.633 40.8217 174.095 40.8357C173.144 40.8636 172.287 40.7201 171.525 40.4054C170.763 40.0837 170.158 39.5875 169.71 38.9162C169.27 38.2451 169.053 37.4061 169.06 36.3994V27.4415H166.774V24.504H169.06V20.6434H172.857Z" fill="white"/>
+<path d="M57.9507 19.1338V22.3958H51.3101V40.6158H47.4507V22.3958H40.8101V19.1338H57.9507Z" fill="white"/>
+<path d="M64.7992 27.242H64.9891C65.3667 26.3329 65.9502 25.6162 66.7403 25.0917C67.5375 24.5603 68.5516 24.2936 69.7824 24.2936C70.9012 24.2937 71.877 24.5283 72.7091 24.9968C73.5412 25.4653 74.1849 26.1512 74.6394 27.0533C75.1007 27.9553 75.3317 29.0569 75.3317 30.3573V40.6158H71.5336V30.9439C71.5335 29.8602 71.254 29.0175 70.6947 28.4162C70.1423 27.8081 69.3663 27.5041 68.3666 27.504C67.6955 27.504 67.0938 27.6504 66.5625 27.9439C66.038 28.2306 65.6252 28.6473 65.3245 29.1927C65.0308 29.738 64.8834 30.3987 64.8834 31.1747V40.6158H61.0865V19.1338H64.7992V27.242Z" fill="white"/>
+<path d="M87.3605 24.2804C87.4775 24.2857 87.6004 24.294 87.7295 24.3045C87.9952 24.3184 88.2158 24.3428 88.3906 24.3778V27.8706C88.2297 27.8147 87.9745 27.7659 87.625 27.7239C87.4537 27.6995 87.285 27.6809 87.119 27.6686L86.6286 27.6506C85.9363 27.6506 85.3132 27.8006 84.7608 28.1013C84.2156 28.395 83.7857 28.8043 83.4711 29.3285C83.1565 29.8529 82.9988 30.4582 82.9988 31.1434V40.6158H79.2019V24.504H82.8834V27.1891H83.0516C83.3454 26.2591 83.8492 25.5423 84.5625 25.0388C85.2827 24.5285 86.1047 24.2732 87.0276 24.2732L87.3605 24.2804Z" fill="white"/>
+<path d="M164.085 40.6158H160.288V19.1338H164.085V40.6158Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1_1164" x1="-3.16249e-07" y1="5.6044" x2="30.5535" y2="65.3681" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1CC98C"/>
+<stop offset="0.205" stop-color="#24CBDE"/>
+<stop offset="0.4" stop-color="#57A9F7"/>
+<stop offset="0.6" stop-color="#BD52F9"/>
+<stop offset="0.8" stop-color="#EBB347"/>
+<stop offset="1" stop-color="#FFF845"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1_1164" x1="-3.16249e-07" y1="5.6044" x2="30.5535" y2="65.3681" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1CC98C"/>
+<stop offset="0.205" stop-color="#24CBDE"/>
+<stop offset="0.4" stop-color="#57A9F7"/>
+<stop offset="0.6" stop-color="#BD52F9"/>
+<stop offset="0.8" stop-color="#EBB347"/>
+<stop offset="1" stop-color="#FFF845"/>
+</linearGradient>
+<clipPath id="clip0_1_1164">
+<rect width="192" height="59.0769" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+    <span class="nav-logo-sub">Brand Guidelines</span>
+  </a>
+    <span class="nav-logo-sub">Brand Guidelines</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="brand-overview.html">Brand</a></li>
+    <li><a href="logo-system.html">Logos</a></li>
+    <li><a href="colour-system.html">Colours</a></li>
+    <li><a href="typography.html">Typography</a></li>
+    <li><a href="marketing-templates.html">Templates</a></li>
+    <li><a href="platform-ui.html" class="active">Platform UI</a></li>
+    <li><a href="index.html#context-pack" class="nav-download btn">↓ Context Pack</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <div class="container">
+      <div class="eyebrow">07 — Platform UI</div>
+      <h1>Platform <span class="gradient-text">UI System</span></h1>
+      <p>shadcn/ui components, Lucide icons, and CSS token mapping for the Threecolts product suite.</p>
+      <div style="margin-top:24px;">
+        <a href="07-platform-ui.md" download class="btn btn-secondary" style="font-size:12px; padding:8px 16px;">↓ Download platform-ui.md</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MIGRATION STATUS -->
+  <div class="section">
+    <div class="container">
+      <div class="context-banner">
+        <span class="context-banner-icon">⚠</span>
+        <span>Migration in progress. Not all products have been converted to the shadcn framework. These conventions describe the target standard — apply them to all new work regardless of each product's current migration status.</span>
+      </div>
+
+      <div class="section-label">Migration Status</div>
+      <h2>Framework rollout</h2>
+      <p>The shadcn framework is the target for all Threecolts products. Products are migrating progressively. New features and UI work should follow these conventions regardless of where each product currently sits.</p>
+
+      <div class="migration-grid">
+        <div class="migration-item">
+          <span class="migration-status status-progress">In progress</span>
+          <h4>SmartRepricer</h4>
+        </div>
+        <div class="migration-item">
+          <span class="migration-status status-progress">In progress</span>
+          <h4>FeedbackWhiz</h4>
+        </div>
+        <div class="migration-item">
+          <span class="migration-status status-pending">Pending</span>
+          <h4>Tactical Arbitrage</h4>
+        </div>
+        <div class="migration-item">
+          <span class="migration-status status-pending">Pending</span>
+          <h4>InventoryLab</h4>
+        </div>
+        <div class="migration-item">
+          <span class="migration-status status-pending">Pending</span>
+          <h4>ScoutIQ / ScoutX</h4>
+        </div>
+        <div class="migration-item">
+          <span class="migration-status status-pending">Pending</span>
+          <h4>SellerRunning</h4>
+        </div>
+      </div>
+
+      <p style="margin-top:20px; font-size:13px; color:var(--muted);">Migration status needs confirming with the Threecolts team. Update this page as products migrate.</p>
+    </div>
+  </div>
+
+  <!-- MARKETING VS PLATFORM -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Context</div>
+      <h2>Marketing vs Platform UI</h2>
+      <p>The brand colours are the same across both contexts. How they're applied is different. Do not apply marketing asset conventions directly to platform UI.</p>
+
+      <table class="distinction-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Marketing Assets</th>
+            <th>Platform UI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Canvas</td>
+            <td class="td-marketing">1080×1080px social/webinar</td>
+            <td class="td-platform">Responsive web application</td>
+          </tr>
+          <tr>
+            <td>Background</td>
+            <td class="td-marketing">Pure black #000000</td>
+            <td class="td-platform">--background token (#000000)</td>
+          </tr>
+          <tr>
+            <td>Gradient</td>
+            <td class="td-marketing">Hero headline — one element per canvas</td>
+            <td class="td-platform">.brand-gradient-text utility — never in tokens</td>
+          </tr>
+          <tr>
+            <td>Teal</td>
+            <td class="td-marketing">CTA badges and pills</td>
+            <td class="td-platform">--primary — buttons, active states, focus rings</td>
+          </tr>
+          <tr>
+            <td>Components</td>
+            <td class="td-marketing">Custom per asset</td>
+            <td class="td-platform">shadcn/ui component library</td>
+          </tr>
+          <tr>
+            <td>Icons</td>
+            <td class="td-marketing">N/A</td>
+            <td class="td-platform">Lucide (lucide-react) only</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TOKEN MAPPING -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Token Mapping</div>
+      <h2>shadcn CSS variables</h2>
+      <p>Add these to your <span class="code">globals.css</span>. shadcn uses HSL values for its CSS variables. All Threecolts colour tokens are mapped below.</p>
+
+      <div class="token-block">
+        <div class="token-block-header">
+          <span>globals.css</span>
+          <span>:root</span>
+        </div>
+        <pre><span class="token-comment">/* Base */</span>
+<span class="token-var">--background</span>: <span class="token-val">0 0% 0%</span>;           <span class="token-comment">/* #000000 */</span>
+<span class="token-var">--foreground</span>: <span class="token-val">0 0% 100%</span>;         <span class="token-comment">/* #FFFFFF */</span>
+
+<span class="token-comment">/* Surfaces */</span>
+<span class="token-var">--card</span>: <span class="token-val">0 0% 6.7%</span>;               <span class="token-comment">/* #111111 */</span>
+<span class="token-var">--card-foreground</span>: <span class="token-val">0 0% 100%</span>;
+<span class="token-var">--popover</span>: <span class="token-val">0 0% 10.2%</span>;           <span class="token-comment">/* #1A1A1A */</span>
+<span class="token-var">--popover-foreground</span>: <span class="token-val">0 0% 100%</span>;
+
+<span class="token-comment">/* Primary — teal */</span>
+<span class="token-var">--primary</span>: <span class="token-val">177 63% 48%</span>;          <span class="token-comment">/* #2CCAC0 */</span>
+<span class="token-var">--primary-foreground</span>: <span class="token-val">0 0% 0%</span>;   <span class="token-comment">/* #000000 */</span>
+
+<span class="token-comment">/* Secondary */</span>
+<span class="token-var">--secondary</span>: <span class="token-val">0 0% 10.2%</span>;         <span class="token-comment">/* #1A1A1A */</span>
+<span class="token-var">--secondary-foreground</span>: <span class="token-val">0 0% 100%</span>;
+
+<span class="token-comment">/* Muted */</span>
+<span class="token-var">--muted</span>: <span class="token-val">0 0% 10.2%</span>;             <span class="token-comment">/* #1A1A1A */</span>
+<span class="token-var">--muted-foreground</span>: <span class="token-val">0 0% 74.9%</span>;  <span class="token-comment">/* #BFBFBF */</span>
+
+<span class="token-comment">/* Accent — use gradient utility class, not this token, for brand accent */</span>
+<span class="token-var">--accent</span>: <span class="token-val">0 0% 10.2%</span>;
+<span class="token-var">--accent-foreground</span>: <span class="token-val">0 0% 100%</span>;
+
+<span class="token-comment">/* Destructive — Dataspark red */</span>
+<span class="token-var">--destructive</span>: <span class="token-val">0 63% 71%</span>;        <span class="token-comment">/* #F97171 */</span>
+<span class="token-var">--destructive-foreground</span>: <span class="token-val">0 0% 100%</span>;
+
+<span class="token-comment">/* Borders, inputs, focus */</span>
+<span class="token-var">--border</span>: <span class="token-val">0 0% 26.3%</span>;            <span class="token-comment">/* #434343 */</span>
+<span class="token-var">--input</span>: <span class="token-val">0 0% 26.3%</span>;             <span class="token-comment">/* #434343 */</span>
+<span class="token-var">--ring</span>: <span class="token-val">177 63% 48%</span>;             <span class="token-comment">/* #2CCAC0 — matches primary */</span>
+
+<span class="token-comment">/* Radius */</span>
+<span class="token-var">--radius</span>: <span class="token-val">0.5rem</span>;                 <span class="token-comment">/* 8px */</span></pre>
+      </div>
+
+      <div style="margin-top:20px; background:rgba(192,82,255,0.06); border:0.5px solid rgba(192,82,255,0.2); border-radius:10px; padding:16px 20px;">
+        <p style="font-size:13px; color:var(--body); margin:0;"><strong style="color:#C052FF;">Note on the gradient:</strong> The brand gradient cannot live in a CSS variable. Add <span class="code">.brand-gradient-text</span> and <span class="code">.brand-gradient-bg</span> as custom utility classes in globals.css. Use <span class="code">.brand-gradient-text</span> for hero headings and dashboard stats only — never on body copy or more than one element per view.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Components</div>
+      <h2>Button variants</h2>
+      <p>shadcn Button with Threecolts token overrides. Labels should be short, verb-led, and action-oriented.</p>
+
+      <div class="component-demo">
+        <div class="component-demo-header">Live examples</div>
+        <div class="component-demo-inner">
+          <button class="demo-btn demo-btn-default">Get started</button>
+          <button class="demo-btn demo-btn-secondary">View report</button>
+          <button class="demo-btn demo-btn-ghost">Cancel</button>
+          <button class="demo-btn demo-btn-destructive">Delete</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h2>Badge variants</h2>
+      <p>Use <strong>outline</strong> for product labels and categories. Use <strong>primary</strong> for active status. Use <strong>secondary</strong> for neutral/draft states.</p>
+
+      <div class="component-demo">
+        <div class="component-demo-header">Live examples</div>
+        <div class="component-demo-inner">
+          <span class="demo-badge demo-badge-primary">Active</span>
+          <span class="demo-badge demo-badge-outline">SmartRepricer</span>
+          <span class="demo-badge demo-badge-outline">FeedbackWhiz</span>
+          <span class="demo-badge demo-badge-secondary">Draft</span>
+          <span class="demo-badge demo-badge-secondary">Pending</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h2>Card</h2>
+      <p>Dark card surface with border. Use <span class="code">bg-card border-border</span> to match the token system.</p>
+
+      <div class="component-demo">
+        <div class="component-demo-header">Live example</div>
+        <div class="component-demo-inner">
+          <div class="demo-card">
+            <div class="demo-card-title">Profit recovery summary</div>
+            <div class="demo-card-desc">$4,230 recovered across 3 accounts in the last 30 days.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ICONS -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Icons</div>
+      <h2>Lucide icon library</h2>
+      <p>All icons across Threecolts platform UI use Lucide. No other icon libraries should be introduced. Do not use emoji as UI icons.</p>
+      <p><a href="https://lucide.dev/icons/" target="_blank" style="color:var(--teal);">Browse all icons at lucide.dev →</a></p>
+
+      <div style="margin-top:24px;">
+        <h3 style="margin-bottom:16px;">Size conventions</h3>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Context</th>
+              <th>Size class</th>
+              <th>px</th>
+              <th>Demo</th>
+              <th>Colour</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Inline with text</td>
+              <td><span class="code">w-4 h-4</span></td>
+              <td>16px</td>
+              <td><span class="icon-size-demo" style="width:24px;height:24px;font-size:14px;">→</span></td>
+              <td><span class="code">text-muted-foreground</span></td>
+            </tr>
+            <tr>
+              <td>UI controls</td>
+              <td><span class="code">w-5 h-5</span></td>
+              <td>20px</td>
+              <td><span class="icon-size-demo" style="width:28px;height:28px;font-size:17px;">→</span></td>
+              <td><span class="code">text-muted-foreground</span></td>
+            </tr>
+            <tr>
+              <td>Feature icons</td>
+              <td><span class="code">w-6 h-6</span></td>
+              <td>24px</td>
+              <td><span class="icon-size-demo" style="width:32px;height:32px;font-size:20px; color:#2CCAC0;">→</span></td>
+              <td><span class="code">text-primary</span></td>
+            </tr>
+            <tr>
+              <td>Empty states</td>
+              <td><span class="code">w-8 h-8</span></td>
+              <td>32px</td>
+              <td><span class="icon-size-demo" style="width:40px;height:40px;font-size:26px; color:#2CCAC0;">→</span></td>
+              <td><span class="code">text-primary</span></td>
+            </tr>
+            <tr>
+              <td>Hero / illustration</td>
+              <td><span class="code">w-12 h-12</span></td>
+              <td>48px</td>
+              <td><span class="icon-size-demo" style="width:52px;height:52px;font-size:36px; color:#2CCAC0;">→</span></td>
+              <td><span class="code">text-primary</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr class="divider">
+
+      <div class="two-col">
+        <div>
+          <h3 style="margin-bottom:12px;">Colour rules</h3>
+          <ul class="rule-list">
+            <li class="rule-do">Default UI icons: <span class="code">text-muted-foreground</span></li>
+            <li class="rule-do">Active or primary action: <span class="code">text-primary</span></li>
+            <li class="rule-do">Destructive actions: <span class="code">text-destructive</span></li>
+            <li class="rule-do">On filled dark surfaces: <span class="code">text-foreground</span></li>
+            <li class="rule-do">Disabled state: <span class="code">text-muted-foreground opacity-40</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px;">Usage rules</h3>
+          <ul class="rule-list">
+            <li class="rule-do">Import only the icons you use — no wildcard imports</li>
+            <li class="rule-do">Size icons using Tailwind size classes, not inline styles</li>
+            <li class="rule-dont">Do not use any other icon library alongside Lucide</li>
+            <li class="rule-dont">Do not use emoji as UI icons</li>
+            <li class="rule-dont">Do not use custom SVGs for icons — find the Lucide equivalent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-left">Threecolts Brand Guidelines · v1.0 · May 2025</div>
+    <div class="footer-right">Maintained by <a href="https://salo.uk" target="_blank">Salo Creative</a> · <a href="mailto:hello@salo.uk">hello@salo.uk</a></div>
+  </footer>
+</div>
+
+</body>
+</html>
