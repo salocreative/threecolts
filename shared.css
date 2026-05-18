@@ -162,6 +162,34 @@ body::before {
   font-weight: 600;
 }
 
+/* Disabled / "coming soon" nav stub — rendered as <span class="nav-disabled"> */
+.nav-sections .nav-disabled {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 7px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.005em;
+  color: rgba(255,255,255,0.28);
+  cursor: not-allowed;
+  user-select: none;
+}
+.nav-sections .nav-disabled::after {
+  content: 'Soon';
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.45);
+  border: 0.5px solid rgba(255,255,255,0.08);
+}
+
 /* Nested links — use a nested <ul> inside an <li> for sub-pages */
 .nav-sections li ul {
   margin: 2px 0 4px 10px;

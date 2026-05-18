@@ -26,11 +26,23 @@ Spacing is consistent in practice but undocumented. Needed for layout consistenc
 
 Useful but not blocking. Build alongside campaign or product work.
 
-### 4. Gradient usage rules
+### 4. Image direction
+
+No documented photography or illustration style. Affects marketing assets, blog imagery, social cards, webinar promos, and any AI-generated visuals. Should cover:
+
+- **Photography style** — subject matter, lighting, colour treatment, composition rules
+- **Illustration approach** — when illustration is preferred over photography, the line/fill style to use, and how it relates to the brand gradient
+- **Iconography beyond Lucide** — when custom iconography is allowed and how it should be drawn
+- **Stock vs commissioned** — what's acceptable for which contexts, and where stock imagery is forbidden
+- **Do/don't examples** — a small reference grid showing approved and off-brand image directions
+
+Until this is documented, AI-generated imagery and stock selections will drift in style from one asset to the next.
+
+### 5. Gradient usage rules
 
 Currently captured in `03-colour-system.md` but a formal one-page reference (with do/don't visual examples) would prevent inconsistent application by new contributors and AI tools.
 
-### 5. Additional format templates
+### 6. Additional format templates
 
 LinkedIn banner, email headers, blog headers, 16:9 deck master, and video thumbnails are all missing. Should be built as the brand expands its content surfaces.
 
@@ -40,11 +52,11 @@ LinkedIn banner, email headers, blog headers, 16:9 deck master, and video thumbn
 
 Strategic / long-term.
 
-### 6. Brand positioning statement
+### 7. Brand positioning statement
 
 No formally approved statement exists. Affects brief quality, creative direction, and external comms. A one-paragraph positioning statement (with a one-sentence elevator pitch derivative) would anchor every brief.
 
-### 7. Motion guidelines
+### 8. Motion guidelines
 
 Lower priority until animated output increases. Easing curves, duration, and animation principles for product UI and marketing motion graphics.
 
