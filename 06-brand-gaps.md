@@ -8,9 +8,11 @@
 
 These affect day-to-day work right now. Build them first.
 
-### 1. Tone of voice
+### 1. Formal tone-of-voice guidelines
 
-No written guidelines exist. Affects all copy and AI-generated content immediately. Working principles are documented in `01-brand-overview.md` but need to be promoted to a formal tone-of-voice document with examples, vocabulary, and common copy patterns.
+Observed tone is now documented in `01-brand-overview.md` (Voice section) with examples by category — punchy/conversational headlines, reassuring/authority-building copy, and the brand's proof-and-specificity default. Working principles for AI-generated copy are also captured there.
+
+Still missing: a formally endorsed tone-of-voice document with do/don'ts, vocabulary lists, sentence patterns, channel-specific guidance (ads vs. product pages vs. webinars vs. emails), and edit-stage QA checks. Affects all copy and AI-generated content until promoted from "observed" to "endorsed".
 
 ### 2. Formal type scale
 

@@ -191,6 +191,283 @@
     margin-bottom: 12px;
   }
 
+  /* Positioning section ------------------------------------------------- */
+  .positioning-quote-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0 32px;
+  }
+  @media (max-width: 760px) {
+    .positioning-quote-grid { grid-template-columns: 1fr; }
+  }
+  .positioning-quote {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-left: 2px solid var(--teal);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+  }
+  .positioning-quote .pq-text {
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .positioning-quote .pq-cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 11px;
+    font-style: normal;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0 24px;
+  }
+  @media (max-width: 880px) {
+    .pillar-grid { grid-template-columns: 1fr; }
+  }
+  .pillar-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .pillar-card .pillar-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--teal-dim);
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .pillar-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0 0 6px;
+    letter-spacing: -0.005em;
+  }
+  .pillar-card p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--body);
+    margin: 0;
+  }
+
+  /* Product detail cards ------------------------------------------------ */
+  .product-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .product-detail-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .product-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .product-detail-swatch {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .product-detail-head h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .product-detail-focus {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+  .product-detail-tagline {
+    margin: 0 0 14px;
+    padding: 0 0 0 14px;
+    border-left: 2px solid var(--teal);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.4;
+  }
+  .product-detail-card > p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--body);
+    margin: 0 0 16px;
+  }
+  .product-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 0.5px solid var(--border);
+  }
+  @media (max-width: 760px) {
+    .product-proof-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .product-proof {
+    text-align: left;
+  }
+  .product-proof-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .product-proof-label {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  /* Observed voice ------------------------------------------------------ */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+  @media (max-width: 880px) {
+    .voice-grid { grid-template-columns: 1fr; }
+  }
+  .voice-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .voice-card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .voice-examples {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .voice-examples li {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--body);
+    padding-left: 14px;
+    position: relative;
+  }
+  .voice-examples li::before {
+    content: '"';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    color: var(--teal);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .voice-card.proof .voice-examples li::before { content: '·'; font-size: 18px; top: -6px; }
+
+  /* ICP segments -------------------------------------------------------- */
+  .icp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0 12px;
+  }
+  @media (max-width: 880px) {
+    .icp-grid { grid-template-columns: 1fr; }
+  }
+  .icp-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    position: relative;
+  }
+  .icp-card .icp-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .icp-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0 0 12px;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+  .icp-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .icp-bullets li {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--body);
+    padding-left: 14px;
+    position: relative;
+  }
+  .icp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .icp-bullets li strong { color: var(--white); font-weight: 600; }
+  .icp-channels {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 0;
+    padding-top: 10px;
+    border-top: 0.5px solid var(--border);
+  }
+
   .gap-list {
     display: flex;
     flex-direction: column;
@@ -332,6 +609,48 @@
     </div>
   </div>
 
+  <!-- POSITIONING -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Positioning</div>
+      <h2>The brand promise</h2>
+      <p>Threecolts positions itself as the <strong style="color:var(--white);">operational backbone for commerce</strong> — not a point solution. The homepage leads with two lines that capture this stance.</p>
+
+      <div class="positioning-quote-grid">
+        <blockquote class="positioning-quote">
+          <p class="pq-text">"The operational infrastructure to simplify your commerce."</p>
+          <cite class="pq-cite">threecolts.com — hero</cite>
+        </blockquote>
+        <blockquote class="positioning-quote">
+          <p class="pq-text">"Keep more. Sell more. Scale faster."</p>
+          <cite class="pq-cite">threecolts.com — subhead</cite>
+        </blockquote>
+      </div>
+
+      <p>The brand sits in the <strong style="color:var(--white);">mission-critical operations platform</strong> lane for e-commerce, built around three pillars that surface repeatedly across the marketing site.</p>
+
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">↩</div>
+          <h4>Profit recovery & margin protection</h4>
+          <p>"They keep losing your inventory. We get back what you're owed." Continuous audit of marketplaces and carriers, with automated reimbursement claims.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">↗</div>
+          <h4>Multichannel expansion</h4>
+          <p>"Expanding channels is one of the fastest ways for you to reach more customers." Real-time catalog and inventory sync across Amazon, Walmart, TikTok Shop, Temu, SHEIN.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">⚙</div>
+          <h4>Operations & automation for lean teams</h4>
+          <p>"Stop doing the grunt work. You don't need a big team to win — you just need the right tools." End-to-end seller workflow automation.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:8px;">Authority comes from category leadership and proof — <em style="color:var(--white); font-style:normal;">"We don't just build software. We define the standard."</em> Backed by G2 and Trustpilot ratings, badges, and marquee customer logos (Amazon, Walmart, Netflix, SHEIN).</p>
+    </div>
+  </div>
+
   <!-- WHAT IT IS -->
   <div class="section">
     <div class="container">
@@ -339,6 +658,7 @@
       <h2>What Threecolts is</h2>
       <p>Threecolts is a multi-product software platform for Amazon and marketplace sellers. It has grown primarily through acquisition, assembling a portfolio of specialist tools under a single parent brand.</p>
       <p>The portfolio is organised into <strong style="color:var(--white);">four top-level products</strong>. Three are standalone tools — <strong style="color:var(--white);">Margin Pro</strong>, <strong style="color:var(--white);">CedCommerce</strong>, and <strong style="color:var(--white);">Onsite Support</strong>. The fourth, <strong style="color:var(--white);">Seller 365</strong>, is a bundled subscription that brings the original suite of seller-focused tools (Tactical Arbitrage, InventoryLab, SmartRepricer and the rest) into a single workflow.</p>
+      <p>At a capability level, the platform: <strong style="color:var(--white);">recovers</strong> lost profits from marketplaces and carriers; <strong style="color:var(--white);">synchronises</strong> catalogs and inventory across multiple marketplaces; <strong style="color:var(--white);">automates</strong> day-to-day seller operations (listing, repricing, inventory, orders); and <strong style="color:var(--white);">wraps</strong> all of it in support, coaching, and education via Threecolts University, weekly coaching, and the knowledge base.</p>
       <p>The brand needs to do two jobs simultaneously: communicate the coherence and scale of the platform, and avoid flattening the individual product identities that users are already loyal to.</p>
 
       <div class="arch-diagram">
@@ -392,6 +712,89 @@
     </div>
   </div>
 
+  <!-- PRODUCT DETAIL -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Product Detail</div>
+      <h2>What each product does</h2>
+      <p>Deeper context on the four top-level products — focus, problem framing, and the proof points each one leads with on the marketing site. Use these when briefing copy, designing campaign assets, or generating AI content for a specific product.</p>
+
+      <div class="product-detail-list">
+
+        <div class="product-detail-card">
+          <div class="product-detail-head">
+            <div class="product-detail-swatch" style="background:#2CCAC0;"></div>
+            <div>
+              <h3>Margin Pro</h3>
+              <p class="product-detail-focus">Profit recovery & margin protection</p>
+            </div>
+          </div>
+          <p class="product-detail-tagline">"They keep losing your inventory. We get back what you're owed."</p>
+          <p>Audits marketplaces and shipping carriers for lost inventory and billing errors ("the system-error overcharge — billing mistakes happen constantly and rarely happen in your favour"), then automatically files reimbursement claims and "claws back the cash you're owed." Positioned for 1P vendors as: <em style="color:var(--white); font-style:normal;">"Recover profit. Cut waste. Protect your margins."</em></p>
+          <div class="product-proof-grid">
+            <div class="product-proof"><div class="product-proof-num">$1B+</div><div class="product-proof-label">Returned to margins</div></div>
+            <div class="product-proof"><div class="product-proof-num">45+</div><div class="product-proof-label">Claim scenarios</div></div>
+            <div class="product-proof"><div class="product-proof-num">24/7</div><div class="product-proof-label">Real-time monitoring</div></div>
+            <div class="product-proof"><div class="product-proof-num">$42M+</div><div class="product-proof-label">Billing errors found</div></div>
+          </div>
+        </div>
+
+        <div class="product-detail-card">
+          <div class="product-detail-head">
+            <div class="product-detail-swatch" style="background:#BD52F9;"></div>
+            <div>
+              <h3>CedCommerce <span style="font-size:12px; font-weight:500; color:var(--muted); margin-left:6px;">by Threecolts</span></h3>
+              <p class="product-detail-focus">Channel expansion & multichannel sync</p>
+            </div>
+          </div>
+          <p class="product-detail-tagline">"Growing your revenue is hard. We make it effortless."</p>
+          <p>Syncs catalog and inventory in real time across multiple marketplaces so brands don't oversell and don't waste time updating listings channel by channel. The multichannel listing and inventory hub for the portfolio — <em style="color:var(--white); font-style:normal;">"One command center for Amazon, Walmart, TikTok Shop, Temu, and SHEIN."</em></p>
+          <div class="product-proof-grid">
+            <div class="product-proof"><div class="product-proof-num">10k+</div><div class="product-proof-label">Customers</div></div>
+            <div class="product-proof"><div class="product-proof-num">23M+</div><div class="product-proof-label">SKUs launched</div></div>
+            <div class="product-proof"><div class="product-proof-num">5</div><div class="product-proof-label">Marketplaces synced</div></div>
+            <div class="product-proof"><div class="product-proof-num">Real-time</div><div class="product-proof-label">Catalog & inventory</div></div>
+          </div>
+        </div>
+
+        <div class="product-detail-card">
+          <div class="product-detail-head">
+            <div class="product-detail-swatch" style="background:var(--gradient);"></div>
+            <div>
+              <h3>Seller 365 <span class="badge badge-outline" style="margin-left:8px; font-size:9px;">SUITE</span></h3>
+              <p class="product-detail-focus">End-to-end Amazon seller operations</p>
+            </div>
+          </div>
+          <p class="product-detail-tagline">"Stop doing the grunt work. Scale your Amazon seller operations."</p>
+          <p>An all-in-one suite designed for sellers from early stage up to "hitting your first million" — meant to replace scattered manual workflows and multiple tools. Framing: <em style="color:var(--white); font-style:normal;">"You don't need a big team to win. You just need the right tools."</em> Covers listing management, pricing and repricing, inventory and order workflows, and analytics — all under one subscription, bundling the original acquisition portfolio (Tactical Arbitrage, InventoryLab, SmartRepricer, FeedbackWhiz, ScoutIQ, and more).</p>
+          <div class="product-proof-grid">
+            <div class="product-proof"><div class="product-proof-num">10</div><div class="product-proof-label">Powerful apps</div></div>
+            <div class="product-proof"><div class="product-proof-num">$69<span style="font-size:12px; color:var(--muted);">/mo</span></div><div class="product-proof-label">Single subscription</div></div>
+            <div class="product-proof"><div class="product-proof-num">1</div><div class="product-proof-label">Unified workflow</div></div>
+            <div class="product-proof"><div class="product-proof-num">All-in-one</div><div class="product-proof-label">Reseller toolkit</div></div>
+          </div>
+        </div>
+
+        <div class="product-detail-card">
+          <div class="product-detail-head">
+            <div class="product-detail-swatch" style="background:#3260FA;"></div>
+            <div>
+              <h3>Onsite Support</h3>
+              <p class="product-detail-focus">Support-driven operations</p>
+            </div>
+          </div>
+          <p class="product-detail-tagline">"Onsite turns every support ticket into an operational workspace."</p>
+          <p>A helpdesk and ops integration product that converts inbound support tickets into structured operational workflows — surfacing the operational work hiding behind customer issues. Adjacent to <em style="color:var(--white); font-style:normal;">Multichannel Pro</em>, the tier signposted for D2C and multichannel brands in the marketing-site navigation.</p>
+        </div>
+
+      </div>
+
+      <div style="margin-top:24px; padding:18px 22px; background:rgba(44,202,192,0.05); border:0.5px solid rgba(44,202,192,0.2); border-radius:10px;">
+        <p style="font-size:13px; color:var(--body); margin:0;"><strong style="color:var(--white);">Surrounding ecosystem.</strong> <em style="color:var(--white); font-style:normal;">Threecolts University</em>, the knowledge base, blog, and podcasts provide education and enablement. Partner and Affiliate programs extend reach through agencies and implementation specialists.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- PERSONALITY -->
   <div class="section">
     <div class="container">
@@ -417,6 +820,45 @@
           <p>Content is framed around outcomes — profit, recovery, growth. Not features for their own sake. "What will this recover for me?" is the question the brand answers.</p>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- OBSERVED VOICE -->
+  <div class="section" id="voice">
+    <div class="container">
+      <div class="section-label">Voice</div>
+      <h2>Observed tone of voice</h2>
+      <p>The Threecolts marketing site mixes <strong style="color:var(--white);">direct, benefit-led, and slightly combative</strong> language (often pitched against marketplaces and carriers) with credible, enterprise-grade reassurance. Formal written voice guidelines are still pending — until they exist, these observed examples are the working reference for all copy and AI-generated content.</p>
+
+      <div class="voice-grid">
+        <div class="voice-card">
+          <div class="voice-card-label">Punchy, conversational headlines</div>
+          <ul class="voice-examples">
+            <li>They keep losing your inventory. We get back what you're owed.</li>
+            <li>Stop doing the grunt work. Scale your Amazon seller operations.</li>
+            <li>You don't need a big team to win. You just need the right tools.</li>
+          </ul>
+        </div>
+        <div class="voice-card">
+          <div class="voice-card-label">Reassuring & authority-building</div>
+          <ul class="voice-examples">
+            <li>We don't just build software. We define the standard.</li>
+            <li>World-class support and industry-leading innovation are not 'add-ons.' They are our DNA.</li>
+          </ul>
+        </div>
+        <div class="voice-card proof">
+          <div class="voice-card-label">Proof and specificity</div>
+          <ul class="voice-examples">
+            <li>$1B+ returned to margins</li>
+            <li>45+ claim scenarios</li>
+            <li>10k+ customers</li>
+            <li>23M+ SKUs launched</li>
+            <li>$42M+ in billing errors found</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="margin-top:24px; padding:18px 22px; background:rgba(44,202,192,0.06); border:0.5px solid rgba(44,202,192,0.2); border-radius:10px; font-size:13px; color:var(--body);"><strong style="color:var(--white);">Overall posture.</strong> Confident, ROI-driven, and pragmatic — not overly technical. The voice speaks in outcomes (cash back, time saved, channels expanded) more than in features. When in doubt: name a concrete number, name the marketplace, and lead with what gets recovered or unlocked.</p>
     </div>
   </div>
 
@@ -459,14 +901,48 @@
     <div class="container">
       <div class="section-label">Audience</div>
       <h2>Who we're talking to</h2>
-      <div class="two-col">
+      <p>Functionally, the ICP is <strong style="color:var(--white);">commerce operators, revenue leaders, and owner-operators</strong> who run serious volume on marketplaces and need higher margins plus more channels without exploding headcount. From the marketing site's copy and navigation, this resolves into three audience segments.</p>
+
+      <div class="icp-grid">
+        <div class="icp-card">
+          <div class="icp-num">01 — ICP segment</div>
+          <h4>Marketplace-first brands and sellers</h4>
+          <ul class="icp-bullets">
+            <li><strong>3P Amazon sellers</strong> — solo entrepreneurs through to sophisticated resellers.</li>
+            <li><strong>1P vendors</strong> and larger brands selling into marketplaces.</li>
+          </ul>
+          <p class="icp-channels">Channels: Amazon, Walmart, TikTok Shop, Temu, SHEIN, Etsy.</p>
+        </div>
+        <div class="icp-card">
+          <div class="icp-num">02 — ICP segment</div>
+          <h4>Multichannel e-commerce brands</h4>
+          <ul class="icp-bullets">
+            <li><strong>1P Vendors</strong> — "Recover profit. Cut waste. Protect your margins."</li>
+            <li><strong>3P Sellers</strong> — "Unite multichannel operations into one powerful platform."</li>
+            <li><strong>D2C Brands</strong> — same multichannel framing applied to direct-to-consumer brands.</li>
+          </ul>
+          <p class="icp-channels">Signposted explicitly in the marketing site's "Solutions" navigation.</p>
+        </div>
+        <div class="icp-card">
+          <div class="icp-num">03 — ICP segment</div>
+          <h4>Teams scaling and feeling operational pain</h4>
+          <ul class="icp-bullets">
+            <li>Hitting their <strong>"first million"</strong> in sales.</li>
+            <li>Need automation to avoid hiring a large team.</li>
+            <li>Struggling with lost inventory, billing errors, overselling, manual catalog updates, fragmented tools.</li>
+          </ul>
+          <p class="icp-channels">The pain narrative the brand speaks to most directly.</p>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:36px;">
         <div>
-          <h3 style="margin-bottom:12px;">Primary</h3>
+          <h3 style="margin-bottom:12px;">Primary posture</h3>
           <p>Amazon sellers ranging from individual arbitrage buyers through to professional agencies managing multiple accounts. They are results-oriented, data-literate, and sceptical of marketing fluff.</p>
           <p>They want to know what the tool does and what it will recover or save. Lead with the outcome, not the feature.</p>
         </div>
         <div>
-          <h3 style="margin-bottom:12px;">Secondary</h3>
+          <h3 style="margin-bottom:12px;">Secondary posture</h3>
           <p>Agency founders and operators who manage Amazon selling on behalf of clients — particularly relevant for webinar and thought leadership content.</p>
           <p>They respond to peer framing: "how agencies" rather than "how you". Position the content as professional and credible.</p>
         </div>
@@ -485,8 +961,8 @@
         <div class="gap-item">
           <div class="gap-priority gap-high">1</div>
           <div class="gap-content">
-            <h4>Tone of voice</h4>
-            <p>No written guidelines exist. Affects all copy and AI-generated content immediately. Highest priority.</p>
+            <h4>Formal tone-of-voice guidelines</h4>
+            <p>Observed tone is now documented from the marketing site (see the <a href="#voice" style="color:var(--teal);">Voice section</a> above) with examples by category. Still missing: formally endorsed written guidelines covering do/don'ts, vocabulary, sentence patterns, and channel-specific guidance. Affects all copy and AI-generated content.</p>
           </div>
         </div>
         <div class="gap-item">
