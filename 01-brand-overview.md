@@ -18,10 +18,17 @@ The brand has two jobs to do at once:
 
 Each product keeps its own name, colour, and identity. The parent brand endorses it.
 
-- **Parent**: 3 Threecolts
-- **Products** (examples): Tactical Arbitrage, InventoryLab, SmartRepricer, FeedbackWhiz, ScoutIQ, Scoutify, ScoutX, Dataspark, SellerRunning, Margin Pro, and more.
+The portfolio is organised into **four top-level products** — three standalone tools plus one bundled suite. This matches the structure on the Threecolts marketing site's Products menu.
 
-When writing or designing, always lead with the product the audience already knows, and use the Threecolts name to anchor it inside the broader platform.
+- **Parent**: 3 Threecolts
+- **Top-level products**:
+  - **Margin Pro** — Recover lost margin across retailers, marketplaces, and carriers.
+  - **CedCommerce** — Expand your brand across new channels.
+  - **Seller 365** — Run your entire reseller workflow in one subscription. *(suite)*
+  - **Onsite Support** — Turns every support ticket into an operational workspace.
+- **Inside Seller 365** (the bundled seller toolkit): Tactical Arbitrage, InventoryLab, SmartRepricer, FeedbackWhiz, ScoutIQ, Scoutify, ScoutX, Dataspark, SellerRunning, and more — the original acquisition portfolio, now sold as a single subscription.
+
+When writing or designing, always lead with the product the audience already knows, and use the Threecolts name to anchor it inside the broader platform. For tools inside the Seller 365 toolkit, name the individual product first (e.g. "Tactical Arbitrage") and reference Seller 365 only when explaining commercials or bundle context.
 
 ## Brand personality — four traits
 

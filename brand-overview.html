@@ -107,6 +107,90 @@
     color: var(--body);
   }
 
+  /* Tier-2 top-level products grid */
+  .arch-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    text-align: left;
+  }
+
+  @media (max-width: 760px) {
+    .arch-products-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .arch-product-card {
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+  }
+
+  .arch-product-card .arch-product-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  .arch-product-card h5 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0;
+  }
+
+  .arch-product-card p {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--body);
+    margin: 0;
+  }
+
+  .arch-product-card .arch-product-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.6);
+    border: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  /* Seller 365 — suite that bundles the individual seller tools */
+  .arch-suite-bridge {
+    display: flex;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 18px;
+    margin: 18px 0 12px;
+  }
+
+  .arch-suite-children {
+    background: rgba(44, 202, 192, 0.04);
+    border: 0.5px dashed rgba(44, 202, 192, 0.25);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .arch-suite-children-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
   .gap-list {
     display: flex;
     flex-direction: column;
@@ -253,25 +337,57 @@
     <div class="container">
       <div class="section-label">About</div>
       <h2>What Threecolts is</h2>
-      <p>Threecolts is a multi-product software platform for Amazon and marketplace sellers. It has grown primarily through acquisition, assembling a suite of specialist tools under a single parent brand.</p>
+      <p>Threecolts is a multi-product software platform for Amazon and marketplace sellers. It has grown primarily through acquisition, assembling a portfolio of specialist tools under a single parent brand.</p>
+      <p>The portfolio is organised into <strong style="color:var(--white);">four top-level products</strong>. Three are standalone tools — <strong style="color:var(--white);">Margin Pro</strong>, <strong style="color:var(--white);">CedCommerce</strong>, and <strong style="color:var(--white);">Onsite Support</strong>. The fourth, <strong style="color:var(--white);">Seller 365</strong>, is a bundled subscription that brings the original suite of seller-focused tools (Tactical Arbitrage, InventoryLab, SmartRepricer and the rest) into a single workflow.</p>
       <p>The brand needs to do two jobs simultaneously: communicate the coherence and scale of the platform, and avoid flattening the individual product identities that users are already loyal to.</p>
 
       <div class="arch-diagram">
         <div class="arch-parent">3 Threecolts — Parent Platform</div>
         <span class="arch-arrow">↓</span>
-        <div class="arch-products">
-          <span class="arch-product">Tactical Arbitrage</span>
-          <span class="arch-product">InventoryLab</span>
-          <span class="arch-product">SmartRepricer</span>
-          <span class="arch-product">FeedbackWhiz</span>
-          <span class="arch-product">ScoutIQ</span>
-          <span class="arch-product">Scoutify</span>
-          <span class="arch-product">ScoutX</span>
-          <span class="arch-product">Dataspark</span>
-          <span class="arch-product">SellerRunning</span>
-          <span class="arch-product">+ more</span>
+
+        <div class="arch-products-grid">
+          <div class="arch-product-card">
+            <div class="arch-product-swatch" style="background:#2CCAC0;"></div>
+            <h5>Margin Pro</h5>
+            <p>Recover lost margin across retailers, marketplaces, and carriers.</p>
+          </div>
+          <div class="arch-product-card">
+            <div class="arch-product-swatch" style="background:#BD52F9;"></div>
+            <h5>CedCommerce</h5>
+            <p>Expand your brand across new channels.</p>
+          </div>
+          <div class="arch-product-card">
+            <div class="arch-product-swatch" style="background:var(--gradient);"></div>
+            <span class="arch-product-badge">Suite</span>
+            <h5>Seller 365</h5>
+            <p>Run your entire reseller workflow in one subscription.</p>
+          </div>
+          <div class="arch-product-card">
+            <div class="arch-product-swatch" style="background:#3260FA;"></div>
+            <h5>Onsite Support</h5>
+            <p>Turns every support ticket into an operational workspace.</p>
+          </div>
         </div>
-        <p style="margin-top:20px; font-size:12px; color:var(--muted);">Endorsed sub-brand model — each product keeps its identity within the Threecolts system</p>
+
+        <div class="arch-suite-bridge">↓</div>
+
+        <div class="arch-suite-children">
+          <div class="arch-suite-children-label">Inside Seller 365 — the bundled seller toolkit</div>
+          <div class="arch-products">
+            <span class="arch-product">Tactical Arbitrage</span>
+            <span class="arch-product">InventoryLab</span>
+            <span class="arch-product">SmartRepricer</span>
+            <span class="arch-product">FeedbackWhiz</span>
+            <span class="arch-product">ScoutIQ</span>
+            <span class="arch-product">Scoutify</span>
+            <span class="arch-product">ScoutX</span>
+            <span class="arch-product">Dataspark</span>
+            <span class="arch-product">SellerRunning</span>
+            <span class="arch-product">+ more</span>
+          </div>
+        </div>
+
+        <p style="margin-top:24px; font-size:12px; color:var(--muted);">Endorsed sub-brand model — each product keeps its identity within the Threecolts system, and Seller 365 acts as the umbrella SKU for the original acquisition portfolio.</p>
       </div>
     </div>
   </div>
