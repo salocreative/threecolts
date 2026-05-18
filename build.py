@@ -22,14 +22,12 @@ with open(JS_PATH)    as f: SHARED_JS = f.read()
 INLINE_CSS_BLOCK = f'<style>\n{SHARED_CSS}\n</style>'
 INLINE_JS_BLOCK  = f'<script>\n{SHARED_JS}\n</script>'
 
-# Nav logo placeholder that source files use — replaced with real SVG on build
+# Nav logo placeholder that source files use — replaced with real SVG on build.
+# Source files already provide the surrounding <a class="nav-logo">…</a> wrapper
+# and the "Brand Guidelines" sub-label, so we only inject the SVG itself here
+# (otherwise we'd produce a duplicated/nested anchor tag).
 NAV_LOGO_PLACEHOLDER = '<!-- NAV_LOGO -->'
-
-# The nav logo HTML using the real SVG
-NAV_LOGO_HTML = f'''<a href="index.html" class="nav-logo">
-    {LOGO_SVG}
-    <span class="nav-logo-sub">Brand Guidelines</span>
-  </a>'''
+NAV_LOGO_HTML = LOGO_SVG
 
 def build_file(src_filename):
     src_path = os.path.join(SRC_DIR, src_filename)

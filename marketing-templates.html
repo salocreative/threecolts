@@ -4,455 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marketing Templates — Threecolts Brand Guidelines</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-
-/* ── TOKENS ── */
-:root {
-  --black:       #000000;
-  --surface:     #0f0f0f;
-  --surface-2:   #161616;
-  --surface-3:   #1e1e1e;
-  --border:      rgba(255,255,255,0.07);
-  --border-em:   rgba(255,255,255,0.13);
-  --white:       #ffffff;
-  --body:        rgba(255,255,255,0.60);
-  --muted:       rgba(255,255,255,0.30);
-  --teal:        #2CCAC0;
-  --teal-dim:    rgba(44,202,192,0.10);
-  --teal-glow:   rgba(44,202,192,0.15);
-  --purple:      #C052FF;
-  --purple-dim:  rgba(192,82,255,0.08);
-  --blue:        #57A9F7;
-  --ui-text:     #434343;
-  --placeholder: #BFBFBF;
-  --gradient:    linear-gradient(90deg, #2CCAC0 0%, #0CC2D2 27%, #57A9F7 53%, #C052FF 93%);
-}
-
-/* ── RESET ── */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-/* ── BASE ── */
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--black);
-  color: var(--white);
-  font-size: 15px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  position: relative;
-}
-
-/* Noise texture */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
-}
-
-/* ── NAV ── */
-.site-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  height: 58px;
-  padding: 0 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(0,0,0,0.80);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 0.5px solid var(--border);
-}
-
-.site-nav::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: var(--gradient);
-  opacity: 0.6;
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.nav-logo svg {
-  height: 22px;
-  width: auto;
-}
-
-.nav-logo-sub {
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--muted);
-  padding-left: 10px;
-  border-left: 0.5px solid var(--border-em);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 400;
-  padding: 5px 11px;
-  border-radius: 6px;
-  transition: color 0.15s, background 0.15s;
-  letter-spacing: 0.01em;
-}
-
-.nav-links a:hover {
-  color: rgba(255,255,255,0.85);
-  background: rgba(255,255,255,0.05);
-}
-
-.nav-links a.active {
-  color: var(--teal);
-  background: var(--teal-dim);
-}
-
-.nav-download {
-  background: var(--teal) !important;
-  color: #000 !important;
-  font-weight: 600 !important;
-  padding: 5px 14px !important;
-  border-radius: 6px !important;
-  box-shadow: 0 0 16px rgba(44,202,192,0.25) !important;
-  transition: box-shadow 0.2s, background 0.2s !important;
-}
-
-.nav-download:hover {
-  background: #38d9cf !important;
-  box-shadow: 0 0 24px rgba(44,202,192,0.40) !important;
-}
-
-/* ── LAYOUT ── */
-.page-wrap {
-  padding-top: 58px;
-  min-height: 100vh;
-  position: relative;
-  z-index: 1;
-}
-
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-/* ── HERO ── */
-.page-hero {
-  padding: 80px 0 64px;
-  border-bottom: 0.5px solid var(--border);
-  position: relative;
-  overflow: hidden;
-}
-
-.page-hero::before {
-  content: '';
-  position: absolute;
-  top: -120px; left: -200px;
-  width: 600px; height: 500px;
-  background: radial-gradient(ellipse, rgba(44,202,192,0.07) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.page-hero::after {
-  content: '';
-  position: absolute;
-  bottom: -80px; right: -100px;
-  width: 500px; height: 400px;
-  background: radial-gradient(ellipse, rgba(192,82,255,0.06) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.page-hero h1 {
-  font-size: 52px;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin-bottom: 18px;
-}
-
-.page-hero p {
-  font-size: 16px;
-  color: var(--body);
-  max-width: 520px;
-  line-height: 1.65;
-}
-
-/* ── EYEBROW ── */
-.eyebrow,
-.section-label {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.eyebrow { margin-bottom: 16px; }
-
-.eyebrow::before,
-.section-label::before {
-  content: '';
-  display: inline-block;
-  width: 14px;
-  height: 1px;
-  background: var(--teal);
-  opacity: 0.5;
-}
-
-/* ── GRADIENT TEXT ── */
-.gradient-text {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── SECTIONS ── */
-.section {
-  padding: 64px 0;
-  border-bottom: 0.5px solid var(--border);
-  position: relative;
-}
-
-.section:last-of-type { border-bottom: none; }
-
-.section h2 {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
-  line-height: 1.2;
-}
-
-.section h3 {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: var(--white);
-}
-
-.section p {
-  color: var(--body);
-  line-height: 1.7;
-  margin-bottom: 16px;
-}
-
-.section p:last-child { margin-bottom: 0; }
-
-/* ── TWO-COL ── */
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-/* ── BUTTONS ── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 9px 18px;
-  border-radius: 7px;
-  text-decoration: none;
-  transition: all 0.18s;
-  cursor: pointer;
-  border: none;
-  letter-spacing: 0.01em;
-  font-family: 'Inter', sans-serif;
-}
-
-.btn-primary {
-  background: var(--teal);
-  color: #000;
-  box-shadow: 0 0 20px rgba(44,202,192,0.2);
-}
-
-.btn-primary:hover {
-  background: #38d9cf;
-  box-shadow: 0 0 28px rgba(44,202,192,0.35);
-}
-
-.btn-secondary {
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.80);
-  border: 0.5px solid var(--border-em);
-}
-
-.btn-secondary:hover {
-  background: rgba(255,255,255,0.07);
-  border-color: rgba(255,255,255,0.22);
-  color: var(--white);
-}
-
-/* ── BADGES ── */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: 20px;
-}
-
-.badge-teal    { background: var(--teal); color: #000; }
-.badge-outline { border: 0.5px solid var(--ui-text); color: var(--teal); }
-.badge-muted   { background: rgba(255,255,255,0.05); color: var(--muted); }
-
-/* ── RULE LISTS ── */
-.rule-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.rule-list li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  font-size: 13.5px;
-  color: var(--body);
-  line-height: 1.55;
-  padding: 8px 12px;
-  border-radius: 7px;
-  background: rgba(255,255,255,0.02);
-  border: 0.5px solid transparent;
-  transition: border-color 0.15s;
-}
-
-.rule-list li:hover { border-color: var(--border); }
-
-.rule-do::before  { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-.rule-dont::before { content: '✕'; color: #f97171;    font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-
-/* ── TABLES ── */
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-  font-size: 13px;
-  border: 0.5px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.data-table th {
-  text-align: left;
-  padding: 10px 16px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--surface);
-  border-bottom: 0.5px solid var(--border-em);
-}
-
-.data-table td {
-  padding: 12px 16px;
-  border-bottom: 0.5px solid var(--border);
-  color: var(--body);
-  vertical-align: middle;
-}
-
-.data-table td:first-child { color: var(--white); font-weight: 600; }
-.data-table tr:last-child td { border-bottom: none; }
-.data-table tr:hover td { background: rgba(255,255,255,0.02); }
-
-/* ── CODE ── */
-.code {
-  font-family: 'SF Mono', 'Fira Code', monospace;
-  font-size: 11.5px;
-  background: rgba(44,202,192,0.07);
-  border: 0.5px solid rgba(44,202,192,0.18);
-  border-radius: 4px;
-  padding: 1px 7px;
-  color: var(--teal);
-}
-
-/* ── DIVIDER ── */
-hr.divider {
-  border: none;
-  border-top: 0.5px solid var(--border);
-  margin: 40px 0;
-}
-
-/* ── FOOTER ── */
-.site-footer {
-  border-top: 0.5px solid var(--border);
-  padding: 28px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-}
-
-.site-footer::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 40px; right: 40px;
-  height: 0.5px;
-  background: var(--gradient);
-  opacity: 0.2;
-}
-
-.site-footer span,
-.footer-left,
-.footer-right { font-size: 11.5px; color: var(--muted); }
-
-.site-footer a { color: var(--teal); text-decoration: none; transition: opacity 0.15s; }
-.site-footer a:hover { opacity: 0.75; }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
-
-/* ── SELECTION ── */
-::selection { background: rgba(44,202,192,0.25); color: var(--white); }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .site-nav   { padding: 0 20px; }
-  .container  { padding: 0 20px; }
-  .nav-links  { display: none; }
-  .two-col    { grid-template-columns: 1fr; }
-  .page-hero h1 { font-size: 36px; }
-}
-
-</style>
+<link rel="icon" type="image/svg+xml" href="assets/logo/threecolts-icon.svg">
+<link rel="stylesheet" href="shared.css">
 <style>
   .template-preview {
     background: #000;
@@ -628,9 +181,12 @@ hr.divider {
 </head>
 <body>
 
-<nav class="site-nav">
+<button class="nav-toggle" aria-label="Open menu" aria-controls="site-nav" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="nav-backdrop"></div>
+<nav class="site-nav" id="site-nav">
   <a href="index.html" class="nav-logo">
-    <a href="index.html" class="nav-logo">
     <svg width="192" height="60" viewBox="0 0 192 60" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_1_1164)">
 <path d="M27.924 15.9618C27.924 6.48875 18.9008 2.41264 10.2845 4.75024C9.95194 4.84045 9.937 5.29074 10.2584 5.41491L12.1772 6.15627C12.5184 6.28812 12.4859 6.82187 12.1434 6.95044C6.38051 9.11358 4.25658 17.5016 4.25658 23.0282C4.25658 24.0888 4.78517 24.86 5.81606 24.86C7.27218 24.86 7.75489 23.7269 8.31642 22.4088C8.67467 21.5679 9.065 20.6517 9.76064 19.9064C10.396 19.2256 11.3232 18.702 12.2869 18.1579C13.2711 17.6021 14.2933 17.025 15.0812 16.237C15.5916 15.7266 15.8511 14.6663 15.9781 13.8842C16.0554 13.4078 16.544 13.1096 16.8866 13.4496C17.6003 14.158 18.1085 15.4219 18.1085 16.7874C18.1085 19.0646 16.6245 19.8933 15.1039 20.7424C14.1742 21.2615 13.2309 21.7883 12.6044 22.6584C12.2789 23.1105 11.9928 23.6667 11.6893 24.257C10.647 26.2839 9.39787 28.7129 5.6326 28.7129C2.23843 28.7129 0.403739 26.3634 0.403739 23.3923C0.403739 17.7146 1.87586 12.0483 5.35981 7.27046C5.59275 6.95102 5.23032 6.49461 4.87398 6.66583L1.89487 8.09721C1.27266 8.39617 0.711029 7.79677 1.11118 7.23428C2.97248 4.61786 7.37511 0 15.2647 0C25.3555 0 33.2446 6.32967 33.2446 15.7783C33.2446 21.7735 30.3 25.6396 28.5494 27.4083C27.9884 27.9751 28.0354 29.0184 28.6544 29.5211C30.8016 31.265 34.7124 35.2999 34.7124 41.5557C34.7124 51.1878 27.2819 59.0769 16.549 59.0769C5.82619 59.0769 1.65233 52.3087 0.0350595 46.6835C-0.264176 45.6427 1.43342 45.209 2.0379 46.1076C4.41099 49.6351 8.48706 53.2059 15.2647 53.2059C22.0635 53.2059 27.8323 48.8944 27.8323 41.2805C27.8323 36.0271 23.2831 31.7133 20.8647 29.7912C20.215 29.2749 20.2433 28.1936 20.912 27.7023C23.3645 25.9004 27.924 21.7695 27.924 15.9618Z" fill="url(#paint0_linear_1_1164)"/>
@@ -670,18 +226,33 @@ hr.divider {
 </svg>
     <span class="nav-logo-sub">Brand Guidelines</span>
   </a>
-    <span class="nav-logo-sub">Brand Guidelines</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="brand-overview.html">Brand</a></li>
-    <li><a href="logo-system.html">Logos</a></li>
-    <li><a href="colour-system.html">Colours</a></li>
-    <li><a href="typography.html">Typography</a></li>
-    <li><a href="marketing-templates.html" class="active">Templates</a></li>
-    <li><a href="platform-ui.html">Platform UI</a></li>
-    <li><a href="index.html#context-pack" class="nav-download btn">↓ Context Pack</a></li>
-  </ul>
+  <div class="nav-sections">
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="brand-overview.html">Brand</a></li>
+        </ul>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Foundations</div>
+        <ul>
+        <li><a href="logo-system.html">Logos</a></li>
+        <li><a href="colour-system.html">Colours</a></li>
+        <li><a href="typography.html">Typography</a></li>
+        </ul>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Application</div>
+        <ul>
+        <li><a href="marketing-templates.html" class="active">Templates</a></li>
+        <li><a href="platform-ui.html">Platform UI</a></li>
+        </ul>
+      </div>
+  </div>
+  <div class="nav-footer">
+    <a href="index.html#context-pack" class="nav-download">↓ Context Pack</a>
+  </div>
 </nav>
 
 <div class="page-wrap">
@@ -744,7 +315,101 @@ hr.divider {
               <span style="background:#2CCAC0; color:#000; font-size:12px; font-weight:600; padding:6px 14px; border-radius:20px;">Status badge</span>
             </div>
             <p style="font-size:12px; color:var(--muted); margin-top:10px; margin-bottom:0;">Outlined pill = category/type. Solid teal pill = status/action. Never interchangeable.</p>
+
+            <div class="section-label" style="margin-top:24px; margin-bottom:8px;">CTA buttons</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <a href="#" class="btn btn-primary" onclick="return false;">Get a free audit</a>
+              <a href="#" class="btn btn-secondary" onclick="return false;">See how it works →</a>
+            </div>
+            <p style="font-size:12px; color:var(--muted); margin-top:10px; margin-bottom:0;">All Threecolts CTAs use the pill shape. Solid teal = primary action. Translucent outlined = secondary action. Never use a square-cornered button.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHT MODE HERO -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Light Mode · Marketing Site</div>
+      <h2>The product hero pattern</h2>
+      <p>The Threecolts marketing site uses a light hero layout for each product page. It pairs a strong dark headline (with the gradient applied to its key phrase) with a floating product evidence card to the right. CTAs use the outlined pill on light backgrounds; a text link with an arrow handles the secondary action. This pattern is the canonical light-mode reference — match it whenever you produce a light-mode hero asset.</p>
+
+      <div class="surface-light" style="margin-top:28px; padding:48px;">
+        <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap:48px; align-items:center;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:24px;">
+              <div style="width:32px; height:32px; border-radius:8px; background:#A6F0E8; display:flex; align-items:center; justify-content:center;">
+                <div style="width:14px; height:14px; border-radius:4px; background:#1A9B92;"></div>
+              </div>
+              <span style="font-size:15px; font-weight:600; color:var(--l-text);">Margin Pro</span>
+            </div>
+            <h1 style="font-size:44px; font-weight:700; line-height:1.05; letter-spacing:-0.025em; color:var(--l-text); margin-bottom:18px;">They keep losing<br>your inventory.<br><span class="gradient-text">We get back what you're owed.</span></h1>
+            <p style="font-size:15px; line-height:1.65; color:var(--l-body); max-width:460px; margin-bottom:28px;">Marketplaces and shipping carriers owe you money for lost inventory and billing errors. Margin Pro by Threecolts automatically audits your accounts, files the claims, and claws back the cash you're owed.</p>
+
+            <div style="display:grid; grid-template-columns:repeat(3, max-content); gap:36px; margin-bottom:28px;">
+              <div>
+                <div style="font-size:26px; font-weight:700; color:var(--l-text); line-height:1;">$1B+</div>
+                <div style="font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--l-muted); margin-top:6px;">Returned to margins</div>
+              </div>
+              <div>
+                <div style="font-size:26px; font-weight:700; color:var(--l-text); line-height:1;">45+</div>
+                <div style="font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--l-muted); margin-top:6px;">Claim scenarios</div>
+              </div>
+              <div>
+                <div style="font-size:26px; font-weight:700; color:var(--l-text); line-height:1;">24/7</div>
+                <div style="font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--l-muted); margin-top:6px;">Real-time monitoring</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+              <a href="#" class="btn btn-secondary" onclick="return false;">Get My Free Audit</a>
+              <a href="#" class="btn btn-link" onclick="return false;">See the gold standard in recovery →</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="light-card" style="padding:32px;">
+              <div style="width:36px; height:36px; border-radius:9px; background:#E6FAF7; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A9B92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+              <h3 style="font-size:18px; font-weight:700; color:var(--l-text); margin-bottom:10px;">The "Standard Rate" Trap</h3>
+              <p style="font-size:13.5px; line-height:1.6; color:var(--l-body); margin-bottom:24px;">You are likely overpaying for shipping. We use rate data from thousands of brands to give you the leverage to negotiate a better deal.</p>
+              <p style="font-size:13px; font-weight:700; color:var(--l-text); margin:0;">23% Avg. shipping cost reduction</p>
+
+              <div style="display:flex; gap:5px; justify-content:center; margin-top:24px;">
+                <div style="width:7px; height:7px; border-radius:50%; background:rgba(15,15,16,0.12);"></div>
+                <div style="width:7px; height:7px; border-radius:50%; background:rgba(15,15,16,0.12);"></div>
+                <div style="width:22px; height:7px; border-radius:7px; background:#1A9B92;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:36px;">
+        <div>
+          <div class="section-label" style="margin-bottom:8px;">Light hero anatomy</div>
+          <ul class="rule-list">
+            <li class="rule-do"><strong style="color:var(--white);">Product mark + name</strong> — small badge top-left to anchor the product context</li>
+            <li class="rule-do"><strong style="color:var(--white);">Headline</strong> — near-black, gradient applied to the closing phrase only</li>
+            <li class="rule-do"><strong style="color:var(--white);">Body</strong> — soft black at 65%, max 3 lines</li>
+            <li class="rule-do"><strong style="color:var(--white);">Stat row</strong> — three big numbers + small uppercase labels</li>
+            <li class="rule-do"><strong style="color:var(--white);">Primary CTA</strong> — outlined dark pill (.btn-secondary on light surface)</li>
+            <li class="rule-do"><strong style="color:var(--white);">Secondary CTA</strong> — text link with arrow (.btn-link)</li>
+            <li class="rule-do"><strong style="color:var(--white);">Evidence card</strong> — floating white card, subtle drop shadow, soft rounded corners</li>
+          </ul>
+        </div>
+        <div>
+          <div class="section-label" style="margin-bottom:8px;">Light vs dark template selection</div>
+          <ul class="rule-list">
+            <li class="rule-do">Use <strong style="color:var(--white);">light</strong> for product marketing pages, blog content, documentation, web body</li>
+            <li class="rule-do">Use <strong style="color:var(--white);">dark</strong> for editorial hero assets, webinars, social campaigns, decks</li>
+            <li class="rule-do">The gradient text works in both — keep it on the most important phrase</li>
+            <li class="rule-do">Inter weights and the type scale are identical across modes</li>
+            <li class="rule-dont">Don't use the standard teal <span class="code">#2CCAC0</span> on white — switch to <span class="code">#1A9B92</span></li>
+            <li class="rule-dont">Don't mix light and dark surfaces on a single canvas without intent</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -808,20 +473,22 @@ hr.divider {
   <div class="section">
     <div class="container">
       <div class="section-label">AI Briefing Guide</div>
-      <h2>10 rules for AI-generated assets</h2>
-      <p>When using Claude or any AI tool to produce Threecolts marketing assets, apply these rules in every brief.</p>
+      <h2>12 rules for AI-generated assets</h2>
+      <p>When using Claude or any AI tool to produce Threecolts marketing assets, apply these rules in every brief. Rules 1–2 are the mode/voice anchors; the rest follow regardless of dark or light context.</p>
 
       <div class="checklist">
-        <div class="checklist-item"><span class="checklist-num">1</span>Start from the dark palette — #000000 background unless light mode is explicitly required</div>
+        <div class="checklist-item"><span class="checklist-num">1</span><strong style="color:var(--white);">Pick a mode and stay in it.</strong> Dark mode (#000000 background) is the default for editorial, social, webinar, and deck assets. Light mode (#FFFFFF background) is the default for product marketing pages, blog content, and documentation. Never mix on one canvas.</div>
         <div class="checklist-item"><span class="checklist-num">2</span>Use Inter throughout — Bold (700) for headlines, Regular (400) for body, Semi Bold (600) for labels</div>
-        <div class="checklist-item"><span class="checklist-num">3</span>Apply the gradient only to the single most important text element on the canvas</div>
-        <div class="checklist-item"><span class="checklist-num">4</span>Use solid teal (#2CCAC0) for the primary CTA badge or action element</div>
-        <div class="checklist-item"><span class="checklist-num">5</span>Use muted grey (#BFBFBF) for all supporting and metadata text</div>
-        <div class="checklist-item"><span class="checklist-num">6</span>Include the Threecolts logo — always</div>
-        <div class="checklist-item"><span class="checklist-num">7</span>Badge convention: outlined pill (border #434343, teal text) for categories; solid teal pill (black text) for status</div>
-        <div class="checklist-item"><span class="checklist-num">8</span>Keep canvas padding generous — 80–90px from edge</div>
-        <div class="checklist-item"><span class="checklist-num">9</span>Do not introduce colours outside the defined palette without explicit instruction</div>
-        <div class="checklist-item"><span class="checklist-num">10</span>Do not use the gradient as a background — text treatment only</div>
+        <div class="checklist-item"><span class="checklist-num">3</span>Apply the gradient only to the single most important text element on the canvas — it works in both modes</div>
+        <div class="checklist-item"><span class="checklist-num">4</span>On dark: use solid teal (#2CCAC0) for the primary CTA. On light: switch to outlined dark pill (1px #0F0F10 border, dark text) for the primary CTA, or solid near-black pill (#0F0F10) for high-emphasis</div>
+        <div class="checklist-item"><span class="checklist-num">5</span><strong style="color:var(--white);">All buttons are pill-shaped.</strong> Use a fully rounded radius (border-radius: 999px). Never use rectangular or small-radius buttons.</div>
+        <div class="checklist-item"><span class="checklist-num">6</span>Body text colour: muted grey (#BFBFBF) on dark, near-black at 65% opacity (#0F0F10 · 65%) on light. Never use pure white or pure black for body copy.</div>
+        <div class="checklist-item"><span class="checklist-num">7</span>Include the Threecolts logo — always</div>
+        <div class="checklist-item"><span class="checklist-num">8</span>Badge convention: outlined pill (border #434343 on dark, #0F0F10 at 14% on light; teal text) for categories; solid teal pill (black text) for status</div>
+        <div class="checklist-item"><span class="checklist-num">9</span>The teal accent darkens to #1A9B92 on white backgrounds for AA contrast — never use #2CCAC0 directly on white</div>
+        <div class="checklist-item"><span class="checklist-num">10</span>Keep canvas padding generous — 80–90px from edge</div>
+        <div class="checklist-item"><span class="checklist-num">11</span>Do not introduce colours outside the defined palette without explicit instruction</div>
+        <div class="checklist-item"><span class="checklist-num">12</span>Do not use the gradient as a background — text treatment only, in either mode</div>
       </div>
     </div>
   </div>
@@ -839,6 +506,9 @@ hr.divider {
         <div class="prompt-item">"What's the correct colour for a SmartRepricer product label on a dark background? And what shade would I use for the tag background?"</div>
         <div class="prompt-item">"Write three LinkedIn post variations promoting an upcoming agency session on profit recovery. Use the Threecolts brand personality."</div>
         <div class="prompt-item">"I'm designing a social card for a FeedbackWhiz Emails campaign. What product colour should I use, and how should I apply it?"</div>
+        <div class="prompt-item">"I'm designing a light-mode product hero for Margin Pro. What's the layout, headline treatment, button style, and supporting card pattern?"</div>
+        <div class="prompt-item">"Give me the exact CSS for a Threecolts primary CTA button — both on a dark background and on a white background."</div>
+        <div class="prompt-item">"I have a blog article landing page on white. What text colours should I use for headlines, body, and metadata, and what's the correct teal value to use for inline links?"</div>
       </div>
     </div>
   </div>
@@ -849,5 +519,6 @@ hr.divider {
   </footer>
 </div>
 
+<script src="shared.js"></script>
 </body>
 </html>

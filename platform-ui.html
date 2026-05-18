@@ -4,455 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Platform UI — Threecolts Brand Guidelines</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-
-/* ── TOKENS ── */
-:root {
-  --black:       #000000;
-  --surface:     #0f0f0f;
-  --surface-2:   #161616;
-  --surface-3:   #1e1e1e;
-  --border:      rgba(255,255,255,0.07);
-  --border-em:   rgba(255,255,255,0.13);
-  --white:       #ffffff;
-  --body:        rgba(255,255,255,0.60);
-  --muted:       rgba(255,255,255,0.30);
-  --teal:        #2CCAC0;
-  --teal-dim:    rgba(44,202,192,0.10);
-  --teal-glow:   rgba(44,202,192,0.15);
-  --purple:      #C052FF;
-  --purple-dim:  rgba(192,82,255,0.08);
-  --blue:        #57A9F7;
-  --ui-text:     #434343;
-  --placeholder: #BFBFBF;
-  --gradient:    linear-gradient(90deg, #2CCAC0 0%, #0CC2D2 27%, #57A9F7 53%, #C052FF 93%);
-}
-
-/* ── RESET ── */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-/* ── BASE ── */
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--black);
-  color: var(--white);
-  font-size: 15px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  position: relative;
-}
-
-/* Noise texture */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
-}
-
-/* ── NAV ── */
-.site-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  height: 58px;
-  padding: 0 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(0,0,0,0.80);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 0.5px solid var(--border);
-}
-
-.site-nav::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: var(--gradient);
-  opacity: 0.6;
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.nav-logo svg {
-  height: 22px;
-  width: auto;
-}
-
-.nav-logo-sub {
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--muted);
-  padding-left: 10px;
-  border-left: 0.5px solid var(--border-em);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 400;
-  padding: 5px 11px;
-  border-radius: 6px;
-  transition: color 0.15s, background 0.15s;
-  letter-spacing: 0.01em;
-}
-
-.nav-links a:hover {
-  color: rgba(255,255,255,0.85);
-  background: rgba(255,255,255,0.05);
-}
-
-.nav-links a.active {
-  color: var(--teal);
-  background: var(--teal-dim);
-}
-
-.nav-download {
-  background: var(--teal) !important;
-  color: #000 !important;
-  font-weight: 600 !important;
-  padding: 5px 14px !important;
-  border-radius: 6px !important;
-  box-shadow: 0 0 16px rgba(44,202,192,0.25) !important;
-  transition: box-shadow 0.2s, background 0.2s !important;
-}
-
-.nav-download:hover {
-  background: #38d9cf !important;
-  box-shadow: 0 0 24px rgba(44,202,192,0.40) !important;
-}
-
-/* ── LAYOUT ── */
-.page-wrap {
-  padding-top: 58px;
-  min-height: 100vh;
-  position: relative;
-  z-index: 1;
-}
-
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-/* ── HERO ── */
-.page-hero {
-  padding: 80px 0 64px;
-  border-bottom: 0.5px solid var(--border);
-  position: relative;
-  overflow: hidden;
-}
-
-.page-hero::before {
-  content: '';
-  position: absolute;
-  top: -120px; left: -200px;
-  width: 600px; height: 500px;
-  background: radial-gradient(ellipse, rgba(44,202,192,0.07) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.page-hero::after {
-  content: '';
-  position: absolute;
-  bottom: -80px; right: -100px;
-  width: 500px; height: 400px;
-  background: radial-gradient(ellipse, rgba(192,82,255,0.06) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.page-hero h1 {
-  font-size: 52px;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin-bottom: 18px;
-}
-
-.page-hero p {
-  font-size: 16px;
-  color: var(--body);
-  max-width: 520px;
-  line-height: 1.65;
-}
-
-/* ── EYEBROW ── */
-.eyebrow,
-.section-label {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.eyebrow { margin-bottom: 16px; }
-
-.eyebrow::before,
-.section-label::before {
-  content: '';
-  display: inline-block;
-  width: 14px;
-  height: 1px;
-  background: var(--teal);
-  opacity: 0.5;
-}
-
-/* ── GRADIENT TEXT ── */
-.gradient-text {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── SECTIONS ── */
-.section {
-  padding: 64px 0;
-  border-bottom: 0.5px solid var(--border);
-  position: relative;
-}
-
-.section:last-of-type { border-bottom: none; }
-
-.section h2 {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
-  line-height: 1.2;
-}
-
-.section h3 {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: var(--white);
-}
-
-.section p {
-  color: var(--body);
-  line-height: 1.7;
-  margin-bottom: 16px;
-}
-
-.section p:last-child { margin-bottom: 0; }
-
-/* ── TWO-COL ── */
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-/* ── BUTTONS ── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 9px 18px;
-  border-radius: 7px;
-  text-decoration: none;
-  transition: all 0.18s;
-  cursor: pointer;
-  border: none;
-  letter-spacing: 0.01em;
-  font-family: 'Inter', sans-serif;
-}
-
-.btn-primary {
-  background: var(--teal);
-  color: #000;
-  box-shadow: 0 0 20px rgba(44,202,192,0.2);
-}
-
-.btn-primary:hover {
-  background: #38d9cf;
-  box-shadow: 0 0 28px rgba(44,202,192,0.35);
-}
-
-.btn-secondary {
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.80);
-  border: 0.5px solid var(--border-em);
-}
-
-.btn-secondary:hover {
-  background: rgba(255,255,255,0.07);
-  border-color: rgba(255,255,255,0.22);
-  color: var(--white);
-}
-
-/* ── BADGES ── */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: 20px;
-}
-
-.badge-teal    { background: var(--teal); color: #000; }
-.badge-outline { border: 0.5px solid var(--ui-text); color: var(--teal); }
-.badge-muted   { background: rgba(255,255,255,0.05); color: var(--muted); }
-
-/* ── RULE LISTS ── */
-.rule-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.rule-list li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  font-size: 13.5px;
-  color: var(--body);
-  line-height: 1.55;
-  padding: 8px 12px;
-  border-radius: 7px;
-  background: rgba(255,255,255,0.02);
-  border: 0.5px solid transparent;
-  transition: border-color 0.15s;
-}
-
-.rule-list li:hover { border-color: var(--border); }
-
-.rule-do::before  { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-.rule-dont::before { content: '✕'; color: #f97171;    font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-
-/* ── TABLES ── */
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-  font-size: 13px;
-  border: 0.5px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.data-table th {
-  text-align: left;
-  padding: 10px 16px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--surface);
-  border-bottom: 0.5px solid var(--border-em);
-}
-
-.data-table td {
-  padding: 12px 16px;
-  border-bottom: 0.5px solid var(--border);
-  color: var(--body);
-  vertical-align: middle;
-}
-
-.data-table td:first-child { color: var(--white); font-weight: 600; }
-.data-table tr:last-child td { border-bottom: none; }
-.data-table tr:hover td { background: rgba(255,255,255,0.02); }
-
-/* ── CODE ── */
-.code {
-  font-family: 'SF Mono', 'Fira Code', monospace;
-  font-size: 11.5px;
-  background: rgba(44,202,192,0.07);
-  border: 0.5px solid rgba(44,202,192,0.18);
-  border-radius: 4px;
-  padding: 1px 7px;
-  color: var(--teal);
-}
-
-/* ── DIVIDER ── */
-hr.divider {
-  border: none;
-  border-top: 0.5px solid var(--border);
-  margin: 40px 0;
-}
-
-/* ── FOOTER ── */
-.site-footer {
-  border-top: 0.5px solid var(--border);
-  padding: 28px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-}
-
-.site-footer::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 40px; right: 40px;
-  height: 0.5px;
-  background: var(--gradient);
-  opacity: 0.2;
-}
-
-.site-footer span,
-.footer-left,
-.footer-right { font-size: 11.5px; color: var(--muted); }
-
-.site-footer a { color: var(--teal); text-decoration: none; transition: opacity 0.15s; }
-.site-footer a:hover { opacity: 0.75; }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
-
-/* ── SELECTION ── */
-::selection { background: rgba(44,202,192,0.25); color: var(--white); }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .site-nav   { padding: 0 20px; }
-  .container  { padding: 0 20px; }
-  .nav-links  { display: none; }
-  .two-col    { grid-template-columns: 1fr; }
-  .page-hero h1 { font-size: 36px; }
-}
-
-</style>
+<link rel="icon" type="image/svg+xml" href="assets/logo/threecolts-icon.svg">
+<link rel="stylesheet" href="shared.css">
 <style>
   .context-banner {
     background: rgba(251,192,36,0.08);
@@ -611,15 +164,15 @@ hr.divider {
     align-items: center;
   }
 
-  /* BUTTON DEMOS */
+  /* BUTTON DEMOS — pill-shaped, matching Threecolts brand convention */
   .demo-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-size: 13px;
     font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 6px;
+    padding: 9px 20px;
+    border-radius: 999px;
     cursor: default;
     font-family: 'Inter', sans-serif;
     transition: all 0.15s;
@@ -630,6 +183,30 @@ hr.divider {
   .demo-btn-ghost { background: transparent; color: rgba(255,255,255,0.7); border: 0.5px solid transparent; }
   .demo-btn-ghost:hover { background: rgba(255,255,255,0.05); }
   .demo-btn-destructive { background: #F97171; color: #fff; border: none; }
+
+  /* Light-mode component preview wrapper */
+  .demo-light-shell {
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 0.5px solid rgba(0,0,0,0.08);
+    box-shadow: 0 10px 30px rgba(15,15,16,0.06), 0 1px 2px rgba(15,15,16,0.04);
+    padding: 24px;
+    margin-top: 16px;
+  }
+  .demo-light-shell .demo-btn-default { background: #0F0F10; color: #fff; }
+  .demo-light-shell .demo-btn-secondary { background: #FFFFFF; color: #0F0F10; border: 1px solid rgba(15,15,16,0.14); }
+  .demo-light-shell .demo-btn-ghost { color: rgba(15,15,16,0.65); }
+  .demo-light-shell .demo-btn-ghost:hover { background: rgba(15,15,16,0.04); }
+  .demo-light-shell .light-card-mini {
+    background: #FFFFFF;
+    border: 0.5px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(15,15,16,0.05);
+    padding: 18px 20px;
+    max-width: 320px;
+  }
+  .demo-light-shell .light-card-title { font-size:14px; font-weight:600; color:#0F0F10; margin-bottom:4px; }
+  .demo-light-shell .light-card-desc { font-size:12.5px; color:rgba(15,15,16,0.6); line-height:1.5; }
 
   /* BADGE DEMOS */
   .demo-badge {
@@ -742,9 +319,12 @@ hr.divider {
 </head>
 <body>
 
-<nav class="site-nav">
+<button class="nav-toggle" aria-label="Open menu" aria-controls="site-nav" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="nav-backdrop"></div>
+<nav class="site-nav" id="site-nav">
   <a href="index.html" class="nav-logo">
-    <a href="index.html" class="nav-logo">
     <svg width="192" height="60" viewBox="0 0 192 60" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_1_1164)">
 <path d="M27.924 15.9618C27.924 6.48875 18.9008 2.41264 10.2845 4.75024C9.95194 4.84045 9.937 5.29074 10.2584 5.41491L12.1772 6.15627C12.5184 6.28812 12.4859 6.82187 12.1434 6.95044C6.38051 9.11358 4.25658 17.5016 4.25658 23.0282C4.25658 24.0888 4.78517 24.86 5.81606 24.86C7.27218 24.86 7.75489 23.7269 8.31642 22.4088C8.67467 21.5679 9.065 20.6517 9.76064 19.9064C10.396 19.2256 11.3232 18.702 12.2869 18.1579C13.2711 17.6021 14.2933 17.025 15.0812 16.237C15.5916 15.7266 15.8511 14.6663 15.9781 13.8842C16.0554 13.4078 16.544 13.1096 16.8866 13.4496C17.6003 14.158 18.1085 15.4219 18.1085 16.7874C18.1085 19.0646 16.6245 19.8933 15.1039 20.7424C14.1742 21.2615 13.2309 21.7883 12.6044 22.6584C12.2789 23.1105 11.9928 23.6667 11.6893 24.257C10.647 26.2839 9.39787 28.7129 5.6326 28.7129C2.23843 28.7129 0.403739 26.3634 0.403739 23.3923C0.403739 17.7146 1.87586 12.0483 5.35981 7.27046C5.59275 6.95102 5.23032 6.49461 4.87398 6.66583L1.89487 8.09721C1.27266 8.39617 0.711029 7.79677 1.11118 7.23428C2.97248 4.61786 7.37511 0 15.2647 0C25.3555 0 33.2446 6.32967 33.2446 15.7783C33.2446 21.7735 30.3 25.6396 28.5494 27.4083C27.9884 27.9751 28.0354 29.0184 28.6544 29.5211C30.8016 31.265 34.7124 35.2999 34.7124 41.5557C34.7124 51.1878 27.2819 59.0769 16.549 59.0769C5.82619 59.0769 1.65233 52.3087 0.0350595 46.6835C-0.264176 45.6427 1.43342 45.209 2.0379 46.1076C4.41099 49.6351 8.48706 53.2059 15.2647 53.2059C22.0635 53.2059 27.8323 48.8944 27.8323 41.2805C27.8323 36.0271 23.2831 31.7133 20.8647 29.7912C20.215 29.2749 20.2433 28.1936 20.912 27.7023C23.3645 25.9004 27.924 21.7695 27.924 15.9618Z" fill="url(#paint0_linear_1_1164)"/>
@@ -784,18 +364,33 @@ hr.divider {
 </svg>
     <span class="nav-logo-sub">Brand Guidelines</span>
   </a>
-    <span class="nav-logo-sub">Brand Guidelines</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="brand-overview.html">Brand</a></li>
-    <li><a href="logo-system.html">Logos</a></li>
-    <li><a href="colour-system.html">Colours</a></li>
-    <li><a href="typography.html">Typography</a></li>
-    <li><a href="marketing-templates.html">Templates</a></li>
-    <li><a href="platform-ui.html" class="active">Platform UI</a></li>
-    <li><a href="index.html#context-pack" class="nav-download btn">↓ Context Pack</a></li>
-  </ul>
+  <div class="nav-sections">
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="brand-overview.html">Brand</a></li>
+        </ul>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Foundations</div>
+        <ul>
+        <li><a href="logo-system.html">Logos</a></li>
+        <li><a href="colour-system.html">Colours</a></li>
+        <li><a href="typography.html">Typography</a></li>
+        </ul>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Application</div>
+        <ul>
+        <li><a href="marketing-templates.html">Templates</a></li>
+        <li><a href="platform-ui.html" class="active">Platform UI</a></li>
+        </ul>
+      </div>
+  </div>
+  <div class="nav-footer">
+    <a href="index.html#context-pack" class="nav-download">↓ Context Pack</a>
+  </div>
 </nav>
 
 <div class="page-wrap">
@@ -909,11 +504,11 @@ hr.divider {
     <div class="container">
       <div class="section-label">Token Mapping</div>
       <h2>shadcn CSS variables</h2>
-      <p>Add these to your <span class="code">globals.css</span>. shadcn uses HSL values for its CSS variables. All Threecolts colour tokens are mapped below.</p>
+      <p>Add these to your <span class="code">globals.css</span>. shadcn uses HSL values for its CSS variables. All Threecolts colour tokens are mapped below — dark mode first (the default for app shells), then light mode for product surfaces that follow the marketing-site treatment.</p>
 
       <div class="token-block">
         <div class="token-block-header">
-          <span>globals.css</span>
+          <span>globals.css — dark (.dark, default for app shells)</span>
           <span>:root</span>
         </div>
         <pre><span class="token-comment">/* Base */</span>
@@ -952,11 +547,62 @@ hr.divider {
 <span class="token-var">--ring</span>: <span class="token-val">177 63% 48%</span>;             <span class="token-comment">/* #2CCAC0 — matches primary */</span>
 
 <span class="token-comment">/* Radius */</span>
-<span class="token-var">--radius</span>: <span class="token-val">0.5rem</span>;                 <span class="token-comment">/* 8px */</span></pre>
+<span class="token-var">--radius</span>: <span class="token-val">0.5rem</span>;                 <span class="token-comment">/* 8px — used for cards, inputs */</span>
+<span class="token-comment">/* Override Button radius separately — Threecolts uses fully-rounded pills */</span>
+<span class="token-var">--button-radius</span>: <span class="token-val">9999px</span>;</pre>
+      </div>
+
+      <div class="token-block" style="margin-top:20px;">
+        <div class="token-block-header">
+          <span>globals.css — light (product marketing, blog, docs, light app surfaces)</span>
+          <span>.light, :root</span>
+        </div>
+        <pre><span class="token-comment">/* Base */</span>
+<span class="token-var">--background</span>: <span class="token-val">0 0% 100%</span>;         <span class="token-comment">/* #FFFFFF */</span>
+<span class="token-var">--foreground</span>: <span class="token-val">240 4% 6%</span>;         <span class="token-comment">/* #0F0F10 */</span>
+
+<span class="token-comment">/* Surfaces */</span>
+<span class="token-var">--card</span>: <span class="token-val">0 0% 100%</span>;               <span class="token-comment">/* #FFFFFF */</span>
+<span class="token-var">--card-foreground</span>: <span class="token-val">240 4% 6%</span>;
+<span class="token-var">--popover</span>: <span class="token-val">0 0% 100%</span>;
+<span class="token-var">--popover-foreground</span>: <span class="token-val">240 4% 6%</span>;
+
+<span class="token-comment">/* Primary — near-black pill button on light */</span>
+<span class="token-var">--primary</span>: <span class="token-val">240 4% 6%</span>;             <span class="token-comment">/* #0F0F10 */</span>
+<span class="token-var">--primary-foreground</span>: <span class="token-val">0 0% 100%</span>; <span class="token-comment">/* #FFFFFF */</span>
+
+<span class="token-comment">/* Secondary — soft grey fill */</span>
+<span class="token-var">--secondary</span>: <span class="token-val">240 7% 95%</span>;          <span class="token-comment">/* #F2F2F4 */</span>
+<span class="token-var">--secondary-foreground</span>: <span class="token-val">240 4% 6%</span>;
+
+<span class="token-comment">/* Muted */</span>
+<span class="token-var">--muted</span>: <span class="token-val">240 7% 95%</span>;              <span class="token-comment">/* #F2F2F4 */</span>
+<span class="token-var">--muted-foreground</span>: <span class="token-val">240 5% 35%</span>;  <span class="token-comment">/* ~#0F0F10 · 65% */</span>
+
+<span class="token-comment">/* Accent — teal darkened for AA contrast on white */</span>
+<span class="token-var">--accent</span>: <span class="token-val">175 71% 36%</span>;            <span class="token-comment">/* #1A9B92 */</span>
+<span class="token-var">--accent-foreground</span>: <span class="token-val">0 0% 100%</span>;
+
+<span class="token-comment">/* Destructive */</span>
+<span class="token-var">--destructive</span>: <span class="token-val">0 63% 60%</span>;        <span class="token-comment">/* slightly deeper than dark mode */</span>
+<span class="token-var">--destructive-foreground</span>: <span class="token-val">0 0% 100%</span>;
+
+<span class="token-comment">/* Borders, inputs, focus */</span>
+<span class="token-var">--border</span>: <span class="token-val">240 6% 90%</span>;             <span class="token-comment">/* rgba(0,0,0,0.08) */</span>
+<span class="token-var">--input</span>: <span class="token-val">240 6% 90%</span>;
+<span class="token-var">--ring</span>: <span class="token-val">175 71% 36%</span>;              <span class="token-comment">/* #1A9B92 — matches accent */</span>
+
+<span class="token-comment">/* Radius — same on both modes */</span>
+<span class="token-var">--radius</span>: <span class="token-val">0.5rem</span>;
+<span class="token-var">--button-radius</span>: <span class="token-val">9999px</span>;</pre>
       </div>
 
       <div style="margin-top:20px; background:rgba(192,82,255,0.06); border:0.5px solid rgba(192,82,255,0.2); border-radius:10px; padding:16px 20px;">
-        <p style="font-size:13px; color:var(--body); margin:0;"><strong style="color:#C052FF;">Note on the gradient:</strong> The brand gradient cannot live in a CSS variable. Add <span class="code">.brand-gradient-text</span> and <span class="code">.brand-gradient-bg</span> as custom utility classes in globals.css. Use <span class="code">.brand-gradient-text</span> for hero headings and dashboard stats only — never on body copy or more than one element per view.</p>
+        <p style="font-size:13px; color:var(--body); margin:0;"><strong style="color:#C052FF;">Note on the gradient:</strong> The brand gradient cannot live in a CSS variable. Add <span class="code">.brand-gradient-text</span> and <span class="code">.brand-gradient-bg</span> as custom utility classes in globals.css. Use <span class="code">.brand-gradient-text</span> for hero headings and dashboard stats only — never on body copy or more than one element per view. The gradient works identically in both modes.</p>
+      </div>
+
+      <div style="margin-top:14px; background:rgba(44,202,192,0.06); border:0.5px solid rgba(44,202,192,0.2); border-radius:10px; padding:16px 20px;">
+        <p style="font-size:13px; color:var(--body); margin:0;"><strong style="color:var(--teal);">Note on buttons:</strong> Threecolts buttons are pill-shaped (<span class="code">border-radius: 9999px</span>). When implementing shadcn's <span class="code">Button</span>, override its radius via a custom variant or a global CSS rule — do <em>not</em> let the default <span class="code">--radius</span> apply to buttons. The pill applies in both dark and light modes.</p>
       </div>
     </div>
   </div>
@@ -966,11 +612,21 @@ hr.divider {
     <div class="container">
       <div class="section-label">Components</div>
       <h2>Button variants</h2>
-      <p>shadcn Button with Threecolts token overrides. Labels should be short, verb-led, and action-oriented.</p>
+      <p>shadcn Button with Threecolts token overrides. <strong>All Threecolts buttons are pill-shaped</strong> — set the shadcn Button radius to <span class="code">9999px</span> (or apply a <span class="code">rounded-full</span> utility) globally. Labels should be short, verb-led, and action-oriented.</p>
 
       <div class="component-demo">
-        <div class="component-demo-header">Live examples</div>
+        <div class="component-demo-header">Dark surface (default app shell)</div>
         <div class="component-demo-inner">
+          <button class="demo-btn demo-btn-default">Get started</button>
+          <button class="demo-btn demo-btn-secondary">View report</button>
+          <button class="demo-btn demo-btn-ghost">Cancel</button>
+          <button class="demo-btn demo-btn-destructive">Delete</button>
+        </div>
+      </div>
+
+      <div class="demo-light-shell">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(15,15,16,0.45); margin-bottom:12px;">Light surface (web body, settings, docs)</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button class="demo-btn demo-btn-default">Get started</button>
           <button class="demo-btn demo-btn-secondary">View report</button>
           <button class="demo-btn demo-btn-ghost">Cancel</button>
@@ -997,15 +653,23 @@ hr.divider {
       <hr class="divider">
 
       <h2>Card</h2>
-      <p>Dark card surface with border. Use <span class="code">bg-card border-border</span> to match the token system.</p>
+      <p>Dark card surface with border for the default app shell. On light surfaces, the card uses a white fill with a soft drop shadow and a subtle border — this is the same pattern used by the marketing site's product evidence cards.</p>
 
       <div class="component-demo">
-        <div class="component-demo-header">Live example</div>
+        <div class="component-demo-header">Dark surface</div>
         <div class="component-demo-inner">
           <div class="demo-card">
             <div class="demo-card-title">Profit recovery summary</div>
             <div class="demo-card-desc">$4,230 recovered across 3 accounts in the last 30 days.</div>
           </div>
+        </div>
+      </div>
+
+      <div class="demo-light-shell">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(15,15,16,0.45); margin-bottom:12px;">Light surface</div>
+        <div class="light-card-mini">
+          <div class="light-card-title">Profit recovery summary</div>
+          <div class="light-card-desc">$4,230 recovered across 3 accounts in the last 30 days.</div>
         </div>
       </div>
     </div>
@@ -1104,5 +768,6 @@ hr.divider {
   </footer>
 </div>
 
+<script src="shared.js"></script>
 </body>
 </html>

@@ -20,6 +20,22 @@
   --ui-text:     #434343;
   --placeholder: #BFBFBF;
   --gradient:    linear-gradient(90deg, #2CCAC0 0%, #0CC2D2 27%, #57A9F7 53%, #C052FF 93%);
+  --sidebar-w:   248px;
+
+  /* Light mode — used inside .surface-light blocks and on light-mode pages */
+  --l-bg:         #FFFFFF;
+  --l-bg-soft:    #F7F7F8;
+  --l-surface:    #FFFFFF;
+  --l-surface-2:  #F2F2F4;
+  --l-border:     rgba(0,0,0,0.08);
+  --l-border-em:  rgba(0,0,0,0.14);
+  --l-text:       #0F0F10;
+  --l-body:       rgba(15,15,16,0.65);
+  --l-muted:      rgba(15,15,16,0.45);
+  --l-card-shadow: 0 10px 30px rgba(15,15,16,0.06), 0 1px 2px rgba(15,15,16,0.04);
+
+  /* Button radius — full pill */
+  --btn-radius:   999px;
 }
 
 /* ── RESET ── */
@@ -48,27 +64,26 @@ body::before {
   opacity: 0.4;
 }
 
-/* ── NAV ── */
+/* ── SIDEBAR NAV ── */
 .site-nav {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 0; left: 0; bottom: 0;
   z-index: 100;
-  height: 58px;
-  padding: 0 40px;
+  width: var(--sidebar-w);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(0,0,0,0.80);
+  flex-direction: column;
+  background: rgba(0,0,0,0.85);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 0.5px solid var(--border);
+  border-right: 0.5px solid var(--border);
+  overflow: hidden;
 }
 
 .site-nav::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
+  top: 0; bottom: 0; right: 0;
+  width: 1px;
   background: var(--gradient);
   opacity: 0.6;
 }
@@ -77,7 +92,10 @@ body::before {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 18px 22px;
   text-decoration: none;
+  border-bottom: 0.5px solid var(--border);
+  flex-shrink: 0;
 }
 
 .nav-logo svg {
@@ -91,54 +109,150 @@ body::before {
   color: var(--muted);
   padding-left: 10px;
   border-left: 0.5px solid var(--border-em);
+  white-space: nowrap;
 }
 
-.nav-links {
+/* Nav body — scrolls if it overflows */
+.nav-sections {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.nav-section-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 12px 8px;
+}
+
+.nav-sections ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nav-sections a {
   display: flex;
   align-items: center;
-  gap: 2px;
-  list-style: none;
-}
-
-.nav-links a {
   text-decoration: none;
-  color: var(--muted);
-  font-size: 12.5px;
+  color: var(--body);
+  font-size: 13px;
   font-weight: 400;
-  padding: 5px 11px;
+  padding: 7px 12px;
   border-radius: 6px;
   transition: color 0.15s, background 0.15s;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
 }
 
-.nav-links a:hover {
-  color: rgba(255,255,255,0.85);
-  background: rgba(255,255,255,0.05);
+.nav-sections a:hover {
+  color: rgba(255,255,255,0.92);
+  background: rgba(255,255,255,0.04);
 }
 
-.nav-links a.active {
+.nav-sections a.active {
   color: var(--teal);
   background: var(--teal-dim);
+  font-weight: 600;
+}
+
+/* Nested links — use a nested <ul> inside an <li> for sub-pages */
+.nav-sections li ul {
+  margin: 2px 0 4px 10px;
+  padding-left: 10px;
+  border-left: 0.5px solid var(--border);
+}
+
+.nav-sections li ul a {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 5px 10px;
+}
+
+.nav-sections li ul a:hover {
+  color: rgba(255,255,255,0.85);
+}
+
+.nav-sections li ul a.active {
+  color: var(--teal);
+}
+
+/* Footer of the sidebar (Context Pack CTA) */
+.nav-footer {
+  flex-shrink: 0;
+  padding: 14px 16px 18px;
+  border-top: 0.5px solid var(--border);
 }
 
 .nav-download {
-  background: var(--teal) !important;
-  color: #000 !important;
-  font-weight: 600 !important;
-  padding: 5px 14px !important;
-  border-radius: 6px !important;
-  box-shadow: 0 0 16px rgba(44,202,192,0.25) !important;
-  transition: box-shadow 0.2s, background 0.2s !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--teal);
+  color: #000;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 10px 18px;
+  border-radius: var(--btn-radius);
+  text-decoration: none;
+  box-shadow: 0 0 16px rgba(44,202,192,0.25);
+  transition: box-shadow 0.2s, background 0.2s;
+  letter-spacing: 0.01em;
 }
 
 .nav-download:hover {
-  background: #38d9cf !important;
-  box-shadow: 0 0 24px rgba(44,202,192,0.40) !important;
+  background: #38d9cf;
+  box-shadow: 0 0 24px rgba(44,202,192,0.40);
+}
+
+/* Sidebar scrollbar — thinner */
+.nav-sections::-webkit-scrollbar { width: 4px; }
+.nav-sections::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+.nav-sections::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+/* Mobile toggle — hidden on desktop */
+.nav-toggle {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 110;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0.5px solid var(--border-em);
+  border-radius: 8px;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.nav-toggle svg { width: 18px; height: 18px; }
+
+body.nav-open .nav-toggle { opacity: 0; pointer-events: none; }
+
+.nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
 }
 
 /* ── LAYOUT ── */
 .page-wrap {
-  padding-top: 58px;
+  margin-left: var(--sidebar-w);
   min-height: 100vh;
   position: relative;
   z-index: 1;
@@ -265,23 +379,36 @@ body::before {
   align-items: start;
 }
 
-/* ── BUTTONS ── */
+/* ── BUTTONS ──
+   All Threecolts buttons are pill-shaped (fully rounded). Variants:
+   • .btn-primary             — solid teal pill on dark backgrounds
+   • .btn-secondary           — translucent outlined pill on dark backgrounds
+   • .btn-primary-on-light    — solid near-black pill on light backgrounds
+   • .btn-outline-on-light    — outlined dark pill on light backgrounds (used
+                                as the medium-emphasis CTA on the marketing
+                                site, e.g. "Get My Free Audit")
+   Inside a .surface-light wrapper, the .btn-primary / .btn-secondary
+   classes automatically switch to their light-mode equivalents so authors
+   don't have to remember the variant names.
+*/
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   font-size: 13px;
   font-weight: 600;
-  padding: 9px 18px;
-  border-radius: 7px;
+  padding: 10px 22px;
+  border-radius: var(--btn-radius);
   text-decoration: none;
   transition: all 0.18s;
   cursor: pointer;
   border: none;
   letter-spacing: 0.01em;
   font-family: 'Inter', sans-serif;
+  line-height: 1;
 }
 
+/* Dark-mode buttons */
 .btn-primary {
   background: var(--teal);
   color: #000;
@@ -303,6 +430,66 @@ body::before {
   background: rgba(255,255,255,0.07);
   border-color: rgba(255,255,255,0.22);
   color: var(--white);
+}
+
+/* Light-mode buttons */
+.btn-primary-on-light {
+  background: var(--l-text);
+  color: var(--l-bg);
+  box-shadow: 0 6px 20px rgba(15,15,16,0.10);
+}
+
+.btn-primary-on-light:hover {
+  background: #1f1f22;
+  box-shadow: 0 8px 24px rgba(15,15,16,0.14);
+}
+
+.btn-outline-on-light {
+  background: var(--l-bg);
+  color: var(--l-text);
+  border: 1px solid var(--l-border-em);
+}
+
+.btn-outline-on-light:hover {
+  background: var(--l-surface-2);
+  border-color: rgba(15,15,16,0.22);
+}
+
+/* Inline text link (e.g. "See the gold standard in recovery →") — used
+   alongside a button when a lower-emphasis secondary action is needed. */
+.btn-link {
+  background: transparent;
+  color: var(--white);
+  font-weight: 600;
+  padding: 10px 6px;
+  border-radius: 0;
+}
+
+.btn-link:hover { color: var(--teal); }
+
+.surface-light .btn-link { color: var(--l-text); }
+.surface-light .btn-link:hover { color: #38a097; }
+
+/* Auto-swap primary/secondary variants when inside a light surface */
+.surface-light .btn-primary {
+  background: var(--l-text);
+  color: var(--l-bg);
+  box-shadow: 0 6px 20px rgba(15,15,16,0.10);
+}
+.surface-light .btn-primary:hover {
+  background: #1f1f22;
+  box-shadow: 0 8px 24px rgba(15,15,16,0.14);
+}
+
+.surface-light .btn-secondary {
+  background: var(--l-bg);
+  color: var(--l-text);
+  border: 1px solid var(--l-border-em);
+}
+.surface-light .btn-secondary:hover {
+  background: var(--l-surface-2);
+  border-color: rgba(15,15,16,0.22);
+  color: var(--l-text);
 }
 
 /* ── BADGES ── */
@@ -401,6 +588,51 @@ hr.divider {
   margin: 40px 0;
 }
 
+/* ── LIGHT SURFACE ──
+   Wrap any block in `.surface-light` to render a light-mode example
+   inline on a dark page. All inherited text/button/card colours flip
+   automatically. Useful for showing the marketing-site light template,
+   light-mode product UI, or any documentation comparison.
+*/
+.surface-light {
+  background: var(--l-bg);
+  color: var(--l-text);
+  border-radius: 14px;
+  border: 0.5px solid var(--l-border);
+  box-shadow: var(--l-card-shadow);
+  padding: 32px;
+}
+
+.surface-light h1,
+.surface-light h2,
+.surface-light h3,
+.surface-light h4,
+.surface-light h5 {
+  color: var(--l-text);
+}
+
+.surface-light p { color: var(--l-body); }
+.surface-light .muted { color: var(--l-muted); }
+.surface-light hr { border-top-color: var(--l-border); }
+
+.surface-light .eyebrow,
+.surface-light .section-label {
+  color: #1A9B92;
+}
+.surface-light .eyebrow::before,
+.surface-light .section-label::before {
+  background: #1A9B92;
+}
+
+/* Card variant inside a light surface — soft floating card with shadow */
+.surface-light .light-card {
+  background: var(--l-surface);
+  border: 0.5px solid var(--l-border);
+  border-radius: 16px;
+  box-shadow: var(--l-card-shadow);
+  padding: 28px;
+}
+
 /* ── FOOTER ── */
 .site-footer {
   border-top: 0.5px solid var(--border);
@@ -437,10 +669,20 @@ hr.divider {
 ::selection { background: rgba(44,202,192,0.25); color: var(--white); }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .site-nav   { padding: 0 20px; }
-  .container  { padding: 0 20px; }
-  .nav-links  { display: none; }
-  .two-col    { grid-template-columns: 1fr; }
+@media (max-width: 960px) {
+  .site-nav {
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    width: 280px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+  }
+  .site-nav.is-open { transform: translateX(0); }
+
+  .nav-toggle { display: inline-flex; }
+  body.nav-open .nav-backdrop { display: block; }
+
+  .page-wrap { margin-left: 0; padding-top: 64px; }
+  .container { padding: 0 20px; }
   .page-hero h1 { font-size: 36px; }
+  .two-col { grid-template-columns: 1fr; }
 }
